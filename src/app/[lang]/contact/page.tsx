@@ -26,7 +26,7 @@ export default async function ContactPage() {
     <>
       <PageHeader title={contact.title} intro={contact.intro} />
 
-      <div className="container-site pb-28 pt-12 sm:pb-40">
+      <div className="animate-stagger container-site pb-28 pt-12 sm:pb-40">
         <section aria-labelledby="email-title" className="rounded-[2rem] bg-surface p-6 sm:p-12">
           <h2 id="email-title" className="text-muted">
             {contact.emailLabel}

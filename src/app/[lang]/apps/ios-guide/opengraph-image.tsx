@@ -17,10 +17,9 @@ export default async function Image({ params }: Props) {
   return renderOgImage({
     locale,
     path: guidePath,
-    eyebrow: guide.eyebrow,
-    title: guide.home,
-    description: guide.title,
+    eyebrow: guide.home,
+    title: guide.title,
     meta: ["Swift", "SwiftUI", "UIKit"],
-    art: "phone",
+    art: "guide",
   });
 }

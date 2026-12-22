@@ -14,9 +14,9 @@ export default async function Image({ params }: Props) {
   return renderOgImage({
     locale,
     path: "/",
-    eyebrow: `${siteConfig.founder} · ${dict.about.card.roleValue}`,
+    eyebrow: siteConfig.founder,
     title: dict.hero.titleLine1,
     titleMuted: dict.hero.titleLine2,
-    art: "phone",
+    art: "portfolio",
   });
 }

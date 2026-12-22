@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Menu, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { isActivePath, type NavItem } from "./nav-links";
@@ -62,12 +62,16 @@ export function MobileMenu({ items, locale, labels }: MobileMenuProps) {
       <div
         id={panelId}
         hidden={!open}
-        className="animate-rise fixed inset-x-0 top-14 z-40 h-[calc(100dvh-3.5rem)] overflow-y-auto bg-bg"
+        className="fixed inset-x-0 top-14 z-40 h-[calc(100dvh-3.5rem)] overflow-y-auto bg-bg"
       >
         <nav aria-label={labels.nav} className="container-site pt-6">
           <ul>
-            {items.map((item) => (
-              <li key={item.href}>
+            {items.map((item, i) => (
+              <li
+                key={item.href}
+                className="animate-rise"
+                style={{ "--delay": `${i * 50}ms` } as CSSProperties}
+              >
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}

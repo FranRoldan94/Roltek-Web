@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { localizePath } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { ProjectVisual } from "./project-visual";
 
 /** Full-width tile: name, one sentence, links and the picture. */
@@ -20,7 +21,8 @@ export function ProjectCard({
   headingLevel?: "h2" | "h3";
 }) {
   return (
-    <article className="overflow-hidden rounded-[2rem] bg-surface px-5 pt-14 text-center sm:pt-16">
+    <article className="scroll-grow group min-w-0 overflow-clip rounded-[2rem] bg-surface px-5 pt-14 text-center sm:pt-16">
+      <Reveal stagger>
       <Heading className="text-headline font-semibold">
         <Link href={localizePath(locale, `/projects/${project.slug}`)}>{project.title[locale]}</Link>
       </Heading>
@@ -47,12 +49,13 @@ export function ProjectCard({
             alt={project.coverImage.alt[locale]}
             fill
             sizes="(min-width: 768px) 768px, 100vw"
-            className="object-contain object-bottom"
+            className="object-contain object-bottom origin-bottom transition-[scale] duration-700 ease-out-expo group-hover:scale-105"
           />
         ) : (
-          <ProjectVisual visual={project.visual} className="h-full" />
+          <ProjectVisual visual={project.visual} className="h-full origin-bottom transition-[scale] duration-700 ease-out-expo group-hover:scale-105" />
         )}
       </div>
+      </Reveal>
     </article>
   );
 }

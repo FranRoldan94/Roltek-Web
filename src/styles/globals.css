@@ -31,6 +31,7 @@
   --text-headline--letter-spacing: -0.03em;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
@@ -230,34 +231,129 @@
   }
 }
 
-/* Entrance used above the fold. CSS-only so it never waits for JS. */
+/*
+ * Motion. Everything is CSS and sits behind prefers-reduced-motion:
+ *  - animate-*      entrance above the fold, never waits for JS
+ *  - data-reveal    entrance on scroll (see Reveal and RevealObserver)
+ *  - scroll-*       tied to the scroll position, where the browser supports it
+ */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(28px);
+  }
+}
+
+@keyframes device-in {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes ring {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
+
+@keyframes digit {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
+@keyframes scroll-grow {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes scroll-lift {
+  from {
+    transform: translateY(30%);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .animate-rise {
-    animation: rise 0.9s var(--ease-out-expo) both;
+  .animate-rise,
+  .animate-stagger > * {
+    animation: rise 1s var(--ease-out-expo) backwards;
     animation-delay: var(--delay, 0ms);
   }
 
-}
+  .animate-stagger > :nth-child(2) { --delay: 80ms; }
+  .animate-stagger > :nth-child(3) { --delay: 160ms; }
+  .animate-stagger > :nth-child(4) { --delay: 240ms; }
+  .animate-stagger > :nth-child(n + 5) { --delay: 320ms; }
 
-/* Scroll reveal (see Reveal and RevealObserver). Hidden only once JS is ready. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal-ready] [data-reveal] {
+  .animate-device {
+    animation: device-in 1.3s var(--ease-out-expo) backwards;
+  }
+
+  .animate-pop {
+    animation: pop 0.7s var(--ease-spring) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .animate-ring {
+    animation: ring 1.6s var(--ease-out-expo) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .animate-digit {
+    animation: digit 0.35s var(--ease-out-expo) backwards;
+  }
+
+  /* Hidden only once JS is ready. */
+  [data-reveal-ready] :is([data-reveal="self"], [data-reveal="group"] > *) {
     transition:
-      opacity 0.7s var(--ease-out-expo),
-      transform 0.7s var(--ease-out-expo);
+      opacity 0.9s var(--ease-out-expo),
+      transform 0.9s var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0s);
   }
 
-  [data-reveal-ready] [data-reveal]:not([data-revealed]) {
+  [data-reveal-ready] [data-reveal="group"] > :nth-child(2) { --reveal-delay: 0.09s; }
+  [data-reveal-ready] [data-reveal="group"] > :nth-child(3) { --reveal-delay: 0.18s; }
+  [data-reveal-ready] [data-reveal="group"] > :nth-child(4) { --reveal-delay: 0.27s; }
+  [data-reveal-ready] [data-reveal="group"] > :nth-child(n + 5) { --reveal-delay: 0.36s; }
+
+  [data-reveal-ready] :is(
+    [data-reveal="self"]:not([data-revealed]),
+    [data-reveal="group"]:not([data-revealed]) > *
+  ) {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(36px);
+  }
+
+  /* The step ring closes when its card appears. */
+  [data-reveal-ready] [data-reveal] .reveal-ring {
+    transition: stroke-dasharray 1.6s var(--ease-out-expo) 0.35s;
+  }
+
+  [data-reveal-ready] [data-reveal]:not([data-revealed]) .reveal-ring {
+    stroke-dasharray: 0 1;
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-grow {
+      animation: scroll-grow linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .scroll-lift {
+      animation: scroll-lift linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
   }
 }
 

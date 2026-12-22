@@ -7,7 +7,7 @@ type Props = { params: Promise<{ lang: string }> };
 export function generateImageMetadata({ params }: Props) {
   return ogImageMetadata(params, async (locale) => {
     const dict = await getDictionary(locale);
-    return `${dict.contact.metaTitle} — ${dict.meta.title}`;
+    return `${dict.contact.metaTitle} — ${siteConfig.name}`;
   });
 }
 
@@ -21,5 +21,6 @@ export default async function Image({ params }: Props) {
     title: dict.contact.title,
     description: dict.contact.intro,
     meta: [siteConfig.email],
+    art: "portfolio",
   });
 }

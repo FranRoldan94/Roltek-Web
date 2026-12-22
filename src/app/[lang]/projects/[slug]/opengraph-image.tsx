@@ -39,6 +39,6 @@ export default async function Image({ params }: Props) {
     title: project.title[locale],
     description: project.description[locale],
     meta: [dict.status[project.status], String(project.year), ...project.technologies.slice(0, 2)],
-    art: project.visual,
+    art: project.visual === "phone" ? "guide" : project.visual,
   });
 }

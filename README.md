@@ -70,7 +70,9 @@ El tiempo de lectura, la tabla de contenidos (a partir de `##` y `###`), el site
 
 **Redes sociales:** añádelas en `socials` dentro de `src/config/site.ts`.
 
-**Imágenes Open Graph:** se generan solas para cada página, proyecto y artículo (`opengraph-image.tsx` en cada ruta) con la plantilla de `src/lib/og.tsx` y las fuentes Geist de `src/assets/fonts/`. No hay que crear ninguna imagen a mano.
+**Animaciones:** todas son CSS (`src/styles/globals.css`) y se apagan con «reducir movimiento». `<Reveal>` hace aparecer un bloque al bajar y `<Reveal stagger>` sus hijos uno a uno. Al cambiar de idioma no se repiten (`src/lib/still.ts`).
+
+**Imágenes Open Graph:** se generan solas para cada página, proyecto y artículo (`opengraph-image.tsx` en cada ruta) con la plantilla de `src/lib/og.tsx`, los dispositivos de `src/lib/og-art.tsx` y las fuentes Geist de `src/assets/fonts/`. No hay que crear ninguna imagen a mano.
 
 ## Guía de iOS
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +12,7 @@ import { absoluteUrl, localizePath } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ButtonLink } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { ProjectVisual } from "@/components/projects/project-visual";
 
 export function generateStaticParams() {
@@ -80,7 +82,7 @@ export default async function ProjectPage({
         }}
       />
 
-      <header className="container-site animate-rise pt-6 text-center">
+      <header className="container-site animate-stagger pt-6 text-center">
         <p className="text-left">
           <Link
             href={localizePath(locale, "/projects")}
@@ -114,7 +116,10 @@ export default async function ProjectPage({
       </header>
 
       <div className="mx-auto mt-14 max-w-[96rem] px-3 sm:px-5">
-        <div className="relative h-72 overflow-hidden rounded-[2rem] bg-surface pt-12 sm:h-[28rem] sm:pt-16">
+        <div
+          className="animate-rise relative h-72 overflow-hidden rounded-[2rem] bg-surface pt-12 sm:h-[28rem] sm:pt-16"
+          style={{ "--delay": "250ms" } as CSSProperties}
+        >
           {project.coverImage ? (
             <Image
               src={project.coverImage.src}
@@ -138,27 +143,27 @@ export default async function ProjectPage({
           )}
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-6">
+        <Reveal as="dl" stagger className="grid grid-cols-2 gap-x-8 gap-y-6">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-sm text-muted">{fact.label}</dt>
               <dd className="mt-1">{fact.value}</dd>
             </div>
           ))}
-        </dl>
+        </Reveal>
 
         {lists.map(
           (list) =>
             list.items &&
             list.items.length > 0 && (
-              <section key={list.title}>
+              <Reveal as="section" key={list.title}>
                 <h2 className="text-3xl font-semibold tracking-tight">{list.title}</h2>
                 <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-muted">
                   {list.items.map((text) => (
                     <li key={text}>{text}</li>
                   ))}
                 </ul>
-              </section>
+              </Reveal>
             ),
         )}
 

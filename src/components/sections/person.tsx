@@ -10,8 +10,8 @@ export function Person({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
   return (
     <section aria-labelledby="person-title" className="container-site py-24 sm:py-32">
-      <Reveal className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <Reveal stagger>
           <h2 id="person-title" className="text-headline font-semibold text-balance">
             {person.title}
           </h2>
@@ -19,16 +19,16 @@ export function Person({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           <ButtonLink href={localizePath(locale, "/about")} variant="link" className="mt-4">
             {dict.nav.about}
           </ButtonLink>
-        </div>
-        <ul>
+        </Reveal>
+        <Reveal as="ul" stagger>
           {person.items.map((item) => (
             <li key={item.title} className="border-t border-line py-5 first:border-t-0 first:pt-0">
               <h3 className="text-lg font-semibold">{item.title}</h3>
               <p className="mt-1 leading-relaxed text-muted">{item.description}</p>
             </li>
           ))}
-        </ul>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

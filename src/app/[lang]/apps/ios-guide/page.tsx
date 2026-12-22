@@ -7,6 +7,7 @@ import { pageMetadata, personRef, websiteRef } from "@/lib/seo";
 import { absoluteUrl, fill, localizePath } from "@/lib/utils";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Label } from "@/components/ui/label";
+import { Reveal } from "@/components/ui/reveal";
 import { ContinueLink, ProgressBar } from "@/components/guide/progress";
 import { GuideFeatures } from "@/components/guide/guide-features";
 import { GuideHero } from "@/components/guide/guide-hero";
@@ -95,7 +96,7 @@ export default async function GuideHomePage() {
             <h2 id={`phase-${phase}-title`} className="mt-3 text-3xl font-semibold tracking-tight">
               {guide.phases[i]}
             </h2>
-            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            <Reveal as="ul" stagger className="mt-6 grid gap-4 md:grid-cols-2">
               {sections
                 .filter((section) => section.phase === phase)
                 .map((section) => (
@@ -113,7 +114,7 @@ export default async function GuideHomePage() {
                     </SectionCard>
                   </li>
                 ))}
-            </ul>
+            </Reveal>
           </section>
         ))}
         <section aria-labelledby="reference-title">

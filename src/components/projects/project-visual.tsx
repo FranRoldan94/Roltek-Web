@@ -27,7 +27,7 @@ function Watch() {
         cy="160"
         r="48"
         fill="none"
-        className="stroke-ring"
+        className="reveal-ring animate-ring stroke-ring"
         strokeWidth="15"
         strokeLinecap="round"
         pathLength={1}

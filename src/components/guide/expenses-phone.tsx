@@ -36,7 +36,7 @@ export function ExpensesPhone({
     );
 
   const button =
-    "flex h-11 w-10 items-center justify-center transition-opacity disabled:opacity-30";
+    "flex h-11 w-10 items-center justify-center transition-[opacity,scale] duration-200 ease-spring active:scale-75 disabled:opacity-30";
 
   return (
     <div
@@ -50,7 +50,15 @@ export function ExpensesPhone({
       <div className="mt-4 rounded-3xl bg-raised p-4">
         <p className="text-sm text-muted">{text.total}</p>
         <p aria-live="polite" className="mt-0.5 text-4xl font-semibold tabular-nums tracking-tight">
-          {money(total)}
+          <span className="sr-only">{money(total)}</span>
+          {/* Digits that change slide in. */}
+          <span aria-hidden="true" className="flex whitespace-pre">
+            {[...money(total)].map((char, i) => (
+              <span key={`${i}${char}`} className="animate-digit">
+                {char}
+              </span>
+            ))}
+          </span>
         </p>
         <div aria-hidden="true" className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-surface-2">
           {items.map((item, i) => (
@@ -66,7 +74,7 @@ export function ExpensesPhone({
         </div>
       </div>
 
-      <ul className="mt-3 rounded-3xl bg-raised px-3.5">
+      <ul className="mt-3 rounded-3xl bg-raised px-3.5 max-[374px]:px-2.5">
         {items.map(({ icon: Icon, price, color }, i) => {
           const name = text.items[i];
           return (
@@ -76,13 +84,13 @@ export function ExpensesPhone({
             >
               <span
                 aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-[0.6rem] text-white"
+                className="flex size-9 shrink-0 max-[374px]:hidden items-center justify-center rounded-[0.6rem] text-white"
                 style={{ background: color }}
               >
                 <Icon className="size-5" />
               </span>
               <span className="min-w-0 flex-1 leading-tight">
-                <span className="block truncate font-medium">{name}</span>
+                <span className="block truncate font-medium max-[374px]:text-sm">{name}</span>
                 <span className="text-sm tabular-nums text-muted">
                   {counts[i]} × {money(price)}
                 </span>

@@ -4,6 +4,7 @@ import { pageMetadata, profilePageJsonLd } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Reveal } from "@/components/ui/reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -27,7 +28,7 @@ export default async function AboutPage() {
       <PageHeader title={about.title} />
 
       <div className="container-site space-y-20 pb-24 pt-10 sm:pb-32">
-        <section className="max-w-2xl space-y-6 text-xl leading-relaxed text-muted [&>p:first-child]:text-fg">
+        <section className="animate-stagger max-w-2xl space-y-6 text-xl leading-relaxed text-muted [&>p:first-child]:text-fg">
           {about.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -37,28 +38,28 @@ export default async function AboutPage() {
           <h2 id="how-title" className="text-3xl font-semibold tracking-tight">
             {about.philosophyTitle}
           </h2>
-          <ul className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          <Reveal as="ul" stagger className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {about.philosophy.map((item) => (
               <li key={item.title}>
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{item.text}</p>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </section>
 
         <section aria-labelledby="stack-title">
           <h2 id="stack-title" className="text-3xl font-semibold tracking-tight">
             {about.stackTitle}
           </h2>
-          <dl className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          <Reveal as="dl" stagger className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {about.stack.map((group) => (
               <div key={group.group}>
                 <dt className="text-lg font-semibold">{group.group}</dt>
                 <dd className="mt-2 leading-relaxed text-muted">{group.items.join(", ")}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
         </section>
 
         <section aria-labelledby="roltek-title" className="max-w-2xl">

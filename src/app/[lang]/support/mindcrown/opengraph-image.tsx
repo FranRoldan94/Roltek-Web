@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { ogImageMetadata, renderOgImage, resolveOgLocale } from "@/lib/og";
 
@@ -6,7 +7,7 @@ type Props = { params: Promise<{ lang: string }> };
 export function generateImageMetadata({ params }: Props) {
   return ogImageMetadata(params, async (locale) => {
     const dict = await getDictionary(locale);
-    return `${dict.mindcrownSupport.metaTitle} — ${dict.meta.title}`;
+    return `${dict.mindcrownSupport.metaTitle} — ${siteConfig.name}`;
   });
 }
 

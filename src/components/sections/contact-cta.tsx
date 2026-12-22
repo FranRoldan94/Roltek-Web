@@ -8,7 +8,7 @@ export function ContactCta({ dict }: { dict: Dictionary }) {
 
   return (
     <section aria-labelledby="cta-title" className="border-t border-line">
-      <Reveal className="container-site py-24 text-center sm:py-32">
+      <Reveal stagger className="container-site py-24 text-center sm:py-32">
         <h2 id="cta-title" className="text-headline font-semibold text-balance">
           <span className="block">{contactCta.titleLine1}</span>{" "}
           <span className="block text-muted">{contactCta.titleLine2}</span>

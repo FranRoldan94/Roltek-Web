@@ -13,7 +13,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       aria-labelledby="hero-title"
       className="container-site grid items-center gap-12 pb-16 pt-12 lg:grid-cols-2 lg:pt-8"
     >
-      <div className="animate-rise">
+      <div className="animate-stagger">
         <p className="text-lg font-semibold">{siteConfig.founder}</p>
         <h1
           id="hero-title"

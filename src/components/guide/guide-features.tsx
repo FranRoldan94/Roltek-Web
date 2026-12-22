@@ -26,10 +26,12 @@ export function GuideFeatures({ dict }: { dict: Dictionary }) {
 
   return (
     <section aria-labelledby="inside-title" className="container-site pt-16 sm:pt-24">
-      <h2 id="inside-title" className="max-w-3xl text-headline font-semibold text-balance">
-        {course.inside}
-      </h2>
-      <Reveal as="div" className="mt-10 grid gap-4 md:grid-cols-6">
+      <Reveal>
+        <h2 id="inside-title" className="max-w-3xl text-headline font-semibold text-balance">
+          {course.inside}
+        </h2>
+      </Reveal>
+      <Reveal stagger className="mt-10 grid gap-4 md:grid-cols-6">
         <Tile title={tiles.code.title} text={tiles.code.text} className="md:col-span-4">
           <pre
             tabIndex={0}

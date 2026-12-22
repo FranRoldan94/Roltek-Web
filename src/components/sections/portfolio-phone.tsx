@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { BookOpen, CodeXml, LayoutGrid, Mail, PenLine, UserRound, type LucideIcon } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -24,23 +25,30 @@ export function PortfolioPhone({ dict, locale }: { dict: Dictionary; locale: Loc
     <div className="overflow-hidden rounded-[2.5rem] bg-[linear-gradient(165deg,#8ec5ff,#3b6ef5_58%,#5b2fc9)] px-4 pt-12 sm:pt-14">
       <nav
         aria-label={hero.phoneLabel}
-        className="mx-auto w-full max-w-[20.5rem] rounded-t-[3.25rem] border-x-[10px] border-t-[10px] border-phone bg-[#101a3f] bg-[linear-gradient(#1b2c6b,#0b1027)] px-5 pb-12 pt-3 text-white lg:pb-16"
+        className="animate-device mx-auto w-full max-w-[20.5rem] rounded-t-[3.25rem] border-x-[10px] border-t-[10px] border-phone bg-[#101a3f] bg-[linear-gradient(#1b2c6b,#0b1027)] px-5 pb-12 pt-3 text-white lg:pb-16"
       >
         <div aria-hidden="true" className="mx-auto h-6 w-24 rounded-full bg-black" />
 
-        <div className="mt-7 rounded-3xl bg-white/15 p-4">
+        <div
+          className="animate-pop mt-7 rounded-3xl bg-white/15 p-4"
+          style={{ "--delay": "300ms" } as CSSProperties}
+        >
           <p className="text-xl font-semibold tracking-tight">{siteConfig.founder}</p>
           <p className="mt-0.5 text-sm text-white/80">{about.card.roleValue}</p>
           <p className="mt-3 text-sm text-white/80">React, Java, Swift</p>
         </div>
 
         <ul className="mt-6 grid grid-cols-3 gap-x-2 gap-y-5">
-          {apps.map(({ label, href, background, icon: Icon }) => (
-            <li key={href}>
+          {apps.map(({ label, href, background, icon: Icon }, i) => (
+            <li
+              key={href}
+              className="animate-pop"
+              style={{ "--delay": `${450 + i * 70}ms` } as CSSProperties}
+            >
               <Link href={href} className="group flex flex-col items-center gap-1.5 text-center text-[0.8125rem]">
                 <span
                   aria-hidden="true"
-                  className="flex size-16 items-center justify-center rounded-[1.1rem] transition-transform duration-300 ease-out-expo group-hover:scale-105 group-active:scale-95"
+                  className="flex size-16 items-center justify-center rounded-[1.1rem] transition-[scale] duration-300 ease-spring group-hover:scale-110 group-active:scale-90"
                   style={{ background }}
                 >
                   {Icon ? <Icon className="size-8" strokeWidth={1.75} /> : <StepRing />}
@@ -55,7 +63,7 @@ export function PortfolioPhone({ dict, locale }: { dict: Dictionary; locale: Loc
           href={siteConfig.links.github}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white/15 text-sm font-medium"
+          className="mt-6 flex min-h-12 transition-colors hover:bg-white/25 items-center justify-center gap-2 rounded-2xl bg-white/15 text-sm font-medium"
         >
           <CodeXml aria-hidden="true" className="size-4" />
           GitHub
@@ -75,7 +83,8 @@ function StepRing() {
         cy="20"
         r="14"
         fill="none"
-        className="stroke-ring"
+        className="animate-ring stroke-ring"
+        style={{ "--delay": "800ms" } as CSSProperties}
         strokeWidth="5"
         strokeLinecap="round"
         pathLength={1}

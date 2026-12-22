@@ -7,7 +7,7 @@ const variants = {
   primary: "bg-accent-strong px-6 text-white hover:brightness-110",
   secondary: "bg-surface-2 px-6 text-fg hover:brightness-95",
   /** Text link with a chevron, for the second action of a group. */
-  link: "text-accent hover:underline underline-offset-4",
+  link: "group/link text-accent hover:underline underline-offset-4",
 };
 
 type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
@@ -26,7 +26,7 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   const classes = cn(
-    "inline-flex min-h-11 items-center justify-center gap-1 rounded-full text-[1.0625rem] transition-[filter]",
+    "inline-flex min-h-11 items-center justify-center gap-1 rounded-full text-[1.0625rem] transition-[filter,scale] duration-300 ease-out-expo active:scale-95",
     variants[variant],
     className,
   );
@@ -34,7 +34,7 @@ export function ButtonLink({
   const content = (
     <>
       <span>{children}</span>
-      {variant === "link" && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}
+      {variant === "link" && <ChevronRight aria-hidden="true" className="size-4 shrink-0 transition-[translate] duration-300 ease-out-expo group-hover/link:translate-x-1" />}
     </>
   );
 

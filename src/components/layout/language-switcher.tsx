@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeCookie, locales, type Locale } from "@/i18n/config";
+import { holdStill } from "@/lib/still";
 import { cn } from "@/lib/utils";
 
 function swapLocale(pathname: string, target: Locale) {
@@ -41,9 +42,14 @@ export function LanguageSwitcher({
           <Link
             key={locale}
             href={swapLocale(pathname, locale)}
+            // Same page in another language: stay where the reader was.
+            scroll={false}
             hrefLang={locale}
             lang={locale}
-            onClick={() => remember(locale)}
+            onClick={() => {
+              remember(locale);
+              if (!active) holdStill(locale);
+            }}
             aria-current={active ? "true" : undefined}
             className={cn(
               "inline-flex min-h-11 min-w-9 items-center justify-center transition-colors",
