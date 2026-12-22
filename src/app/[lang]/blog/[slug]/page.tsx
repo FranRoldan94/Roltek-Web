@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
-import { ArrowLeft } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { isLocale, locales } from "@/i18n/config";
 import { getPost, getPostContent, getPosts } from "@/lib/blog";
@@ -10,7 +10,7 @@ import { pageMetadata, personRef, websiteRef } from "@/lib/seo";
 import { absoluteUrl, formatDate, localizePath } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/ui/json-ld";
-import { MonoLabel } from "@/components/ui/mono-label";
+import { Label } from "@/components/ui/label";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 
 /** Cache Components requires at least one param; it renders the 404 shell. */
@@ -80,25 +80,25 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
 
       <Link
         href={localizePath(locale, "/blog")}
-        className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-fg"
+        className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline"
       >
-        <ArrowLeft aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-        {dict.common.backTo} {dict.nav.blog}
+        <ChevronLeft aria-hidden="true" className="size-4" />
+        {dict.nav.blog}
       </Link>
 
       <header className="mt-12 max-w-3xl">
-        <MonoLabel as="p" className="flex flex-wrap gap-x-3 gap-y-1">
-          <span className="text-accent">{dict.postCategories[post.category]}</span>
-          <span aria-hidden="true">/</span>
+        <Label className="flex flex-wrap gap-x-3 gap-y-1">
+          <span>{dict.postCategories[post.category]}</span>
+          <span aria-hidden="true">·</span>
           <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
-          <span aria-hidden="true">/</span>
+          <span aria-hidden="true">·</span>
           <span>
             {post.readingTime} {dict.common.minRead}
           </span>
-        </MonoLabel>
+        </Label>
         <h1 className="mt-6 text-headline font-semibold text-balance">{post.title}</h1>
         <p className="mt-6 text-xl leading-relaxed text-muted">{post.description}</p>
-        {post.draft && <p className="mt-4 font-mono text-xs text-accent">{dict.blog.draft}</p>}
+        {post.draft && <p className="mt-4 text-sm text-accent">{dict.blog.draft}</p>}
       </header>
 
       <div className="mt-14 grid gap-12 border-t border-line pt-14 lg:grid-cols-12 lg:gap-8">

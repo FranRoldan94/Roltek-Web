@@ -1,70 +1,46 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost";
-
-const variants: Record<Variant, string> = {
-  primary:
-    "bg-accent-strong text-white hover:bg-[#1d4ed8] shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]",
-  secondary:
-    "border border-line-strong bg-white/[0.02] text-fg hover:border-white/25 hover:bg-white/[0.05]",
-  ghost: "text-muted hover:text-fg",
-};
-
-const sizes = {
-  md: "h-11 px-5",
-  sm: "h-9 px-4",
+const variants = {
+  primary: "bg-accent-strong px-6 text-white hover:brightness-110",
+  secondary: "bg-surface-2 px-6 text-fg hover:brightness-95",
+  /** Text link with a chevron, for the second action of a group. */
+  link: "group/link text-accent hover:underline underline-offset-4",
 };
 
 type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
-  variant?: Variant;
-  size?: keyof typeof sizes;
+  variant?: keyof typeof variants;
   className?: string;
-  icon?: ReactNode;
   external?: boolean;
   externalLabel?: string;
 };
 
 export function ButtonLink({
   variant = "primary",
-  size = "md",
   className,
-  icon,
   children,
   external,
   externalLabel,
   ...props
 }: ButtonLinkProps) {
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,border-color,color] duration-200",
-    sizes[size],
+    "inline-flex min-h-11 items-center justify-center gap-1 rounded-full text-[1.0625rem] transition-[filter,scale] duration-300 ease-out-expo active:scale-95",
     variants[variant],
     className,
   );
 
   const content = (
     <>
-      {children}
-      {icon && (
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
-        >
-          {icon}
-        </span>
-      )}
+      <span>{children}</span>
+      {variant === "link" && <ChevronRight aria-hidden="true" className="size-4 shrink-0 transition-[translate] duration-300 ease-out-expo group-hover/link:translate-x-1" />}
     </>
   );
 
   if (external) {
     return (
-      <a
-        href={String(props.href)}
-        target="_blank"
-        rel="noreferrer"
-        className={classes}
-      >
+      <a href={String(props.href)} target="_blank" rel="noreferrer" className={classes}>
         {content}
         {externalLabel && <span className="sr-only">({externalLabel})</span>}
       </a>

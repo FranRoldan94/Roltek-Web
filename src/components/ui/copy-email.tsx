@@ -33,7 +33,7 @@ export function CopyEmail({
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition-colors hover:border-white/25 hover:text-fg"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-6 text-[1.0625rem] text-fg"
     >
       {copied ? (
         <Check aria-hidden="true" className="size-4 text-accent" />

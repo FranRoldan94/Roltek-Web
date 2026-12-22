@@ -1,8 +1,11 @@
+import guide from "./guide.en";
+
 const en = {
+  guide,
   meta: {
     title: "ROLTEK — Software engineering by Fran Roldán",
     description:
-      "ROLTEK is the software engineering brand of Fran Roldán: web applications, native mobile products and well-built digital systems.",
+      "ROLTEK is the software engineering brand of Fran Roldán: web applications, native apps and a free guide to iOS development with Swift and SwiftUI.",
   },
   a11y: {
     skipToContent: "Skip to content",
@@ -15,22 +18,21 @@ const en = {
   },
   nav: {
     home: "Home",
+    guide: "iOS guide",
     projects: "Projects",
     about: "About",
     blog: "Blog",
     contact: "Contact",
   },
   common: {
-    contactCta: "Get in touch",
-    viewProject: "View case study",
-    allProjects: "All projects",
+    viewProject: "Learn more",
     readMore: "Read article",
-    backTo: "Back to",
     year: "Year",
     status: "Status",
     stack: "Stack",
     category: "Category",
     sourceCode: "Source code",
+    openApp: "Open the guide",
     liveSite: "Live",
     copyEmail: "Copy email",
     copied: "Copied",
@@ -59,86 +61,85 @@ const en = {
     engineering: "Engineering",
   },
   hero: {
-    eyebrow: "Software engineering · Digital products",
     titleLine1: "Building software.",
     titleLine2: "Crafting experiences.",
-    subtitle:
-      "I'm Fran Roldán, a software developer. I design and build digital experiences, web applications and mobile products with an engineering-first mindset.",
-    primaryCta: "Explore projects",
-    secondaryCta: "About me",
-    diagramLabel:
-      "Abstract diagram of a software system: a client connected through an API to services and data.",
+    text: "I'm a full-stack developer. I work with React, TypeScript, Java and Spring Boot, and I'm specializing in native iOS apps.",
+    primaryCta: "See my projects",
+    phoneLabel: "Portfolio as an iPhone home screen",
+  },
+  course: {
+    text: "Swift, SwiftUI, architecture and system design, explained in depth for people who already program on the web or backend. With solved exercises, simulators and a reading mode for your phone.",
+    start: "Start with module 1",
+    explore: "See the full guide",
+    facts: "{n} concepts. Free, no sign-up.",
+    inside: "You learn by doing.",
+    codeLabel: "SwiftUI code that calculates the total",
+    tiles: {
+      code: {
+        title: "Understand every line.",
+        text: "The total isn't stored: it comes from the state, so it always adds up. Each concept tells you where it comes from and why it works.",
+      },
+      reading: {
+        title: "Reading mode.",
+        text: "One concept at a time, with the text size and background you prefer. Made for your phone.",
+      },
+      simulators: {
+        title: "{n} simulators.",
+        text: "Tap, break and fix things to see what happens inside: memory, state, syncing.",
+      },
+      exercises: {
+        title: "Solved exercises.",
+        text: "Each concept ends with an exercise, its explained solution and a question.",
+      },
+      progress: {
+        title: "At your own pace.",
+        text: "Your progress is saved in your browser. No account, and nothing is sent.",
+      },
+    },
+    path: "Four phases, from your first type to senior level.",
+    phases: [
+      "Swift and SwiftUI from scratch, while you build one app.",
+      "UIKit, local data, continuous integration and publishing on the App Store.",
+      "Performance, working offline and code written by other people.",
+      "System design, technical decisions and mentoring.",
+    ],
+    demo: {
+      label: "Demo of the expenses app",
+      title: "My expenses",
+      total: "Today's total",
+      items: ["Coffee", "Sandwich", "Metro"],
+      less: "Remove: {name}",
+      more: "Add: {name}",
+    },
   },
   featured: {
-    index: "01",
-    label: "Selected work",
-    title: "Products built end to end.",
-    intro:
-      "From the first architectural decision to the last interaction detail. Each project is documented as a case study.",
-    moreSoon: "More projects on the way",
-    moreSoonText:
-      "New products and open-source work will be published here as they ship.",
+    title: "Featured projects.",
   },
-  expertise: {
-    index: "02",
-    label: "Expertise",
+  person: {
     title: "Where I add the most value.",
+    text: "I enjoy owning the whole picture: from the data model to the last detail of the interface.",
     items: [
       {
-        title: "Software Engineering",
+        title: "Software engineering",
         description:
           "Clean, typed and tested code. Decisions documented so the system can grow without fear.",
-        tags: ["TypeScript", "Java", "Testing", "Code review"],
       },
       {
-        title: "Web Applications",
+        title: "Web applications",
         description:
           "Fast, accessible interfaces built with React and Next.js, designed around real user flows.",
-        tags: ["React", "Next.js", "Tailwind CSS", "Accessibility"],
       },
       {
-        title: "Native Mobile Development",
+        title: "Native apps",
         description:
           "Native apps for Apple and Android platforms, respecting the conventions of each ecosystem.",
-        tags: ["Swift", "SwiftUI", "Kotlin", "watchOS"],
       },
       {
-        title: "Architecture & APIs",
+        title: "Architecture and APIs",
         description:
           "Backends and APIs with clear boundaries, predictable contracts and room to scale.",
-        tags: ["Spring Boot", "REST", "Data modeling", "Integration"],
       },
     ],
-  },
-  philosophy: {
-    index: "03",
-    label: "Philosophy",
-    title: "Good software is more than code.",
-    lead: "Code is the material. What matters is what it makes possible, and how long it keeps working well.",
-    principles: [
-      {
-        title: "Architecture",
-        text: "Structure decides how easy the next change will be. I design boundaries before writing features.",
-      },
-      {
-        title: "Performance",
-        text: "Speed is a feature. Measured, budgeted and protected from the first commit.",
-      },
-      {
-        title: "User experience",
-        text: "Every technical decision ends in a person using the product. That is the real test.",
-      },
-      {
-        title: "Maintainability",
-        text: "Software lives for years. Readable code and honest documentation are a form of respect.",
-      },
-    ],
-  },
-  now: {
-    index: "04",
-    label: "Currently building",
-    title: "On the workbench.",
-    viewCase: "Case study",
   },
   contactCta: {
     titleLine1: "Have something in mind?",
@@ -147,10 +148,7 @@ const en = {
     emailCta: "Write an email",
   },
   footer: {
-    tagline:
-      "Software engineering and digital products by Fran Roldán.",
     navigation: "Navigation",
-    elsewhere: "Elsewhere",
     rights: "All rights reserved.",
     privacy: "Privacy",
     legal: "Legal notice",
@@ -169,7 +167,7 @@ const en = {
     ],
     roltekTitle: "Why ROLTEK",
     roltekText:
-      "ROLTEK is my personal engineering brand and the umbrella for the products I build. It is a name that lets the work speak first, and a home for future apps like StepOrbit.",
+      "ROLTEK is my personal engineering brand and the umbrella for the products I build. It is a name that lets the work speak first, and the home of the iOS guide and of future apps like StepOrbit.",
     philosophyTitle: "How I work",
     philosophy: [
       {
@@ -192,28 +190,19 @@ const en = {
       { group: "Mobile", items: ["Swift", "SwiftUI", "Kotlin"] },
     ],
     card: {
-      name: "Name",
-      role: "Role",
-      brand: "Brand",
       roleValue: "Full-stack software developer",
     },
-    linksTitle: "Find me",
   },
   projects: {
     metaTitle: "Software projects",
     metaDescription:
       "Projects and products designed and built by Fran Roldán under ROLTEK.",
     eyebrow: "Projects",
-    title: "Work, documented.",
+    title: "Projects.",
     intro:
-      "Products and experiments built end to end. Each one comes with its context, its decisions and its trade-offs.",
-    filterLabel: "Filter by category",
-    empty: "There are no projects in this category yet.",
-    count: "projects",
-    countOne: "project",
+      "A guide to learn iOS, and native apps, built end to end.",
   },
   project: {
-    overview: "Overview",
     challenges: "Challenges",
     solutions: "Approach",
     outcomes: "Outcomes",
@@ -221,10 +210,7 @@ const en = {
     inProgressNote:
       "This project is under active development. This case study will grow as it evolves.",
     next: "Next project",
-    privacy: "Privacy",
     privacyLink: "App privacy policy",
-    support: "Support",
-    supportLink: "Help and contact",
   },
   blog: {
     metaTitle: "Blog",
@@ -305,6 +291,7 @@ const en = {
         body: [
           "{domain} uses no analytics, advertising or third-party cookies. That's why you won't see a cookie banner.",
           "There is a single first-party technical cookie, NEXT_LOCALE, stored when you change the language manually so your choice is remembered. It lasts one year, contains no personal data and is not used for tracking. Because it is needed for a feature you ask for, it doesn't require consent (Art. 22.2 of the Spanish LSSI). You can delete it at any time from your browser settings.",
+          "The iOS guide stores your progress and reading settings in your browser's local storage (localStorage) so you can pick up where you left off. That information stays on your device, is never sent to {domain} and you can delete it from your browser settings.",
         ],
       },
       {

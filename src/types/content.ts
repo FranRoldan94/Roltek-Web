@@ -8,7 +8,7 @@ export type ProjectCategory = "web" | "mobile" | "backend" | "open-source";
 export type ProjectStatus = "in-development" | "beta" | "live" | "archived";
 
 /** Decorative fallback rendered when a project has no cover image yet. */
-export type ProjectVisual = "orbit" | "grid";
+export type ProjectVisual = "watch" | "phone";
 
 export type ProjectImage = {
   src: string;
@@ -19,7 +19,7 @@ export type ProjectImage = {
 
 export type Project = {
   slug: string;
-  title: string;
+  title: Localized<string>;
   description: Localized<string>;
   summary?: Localized<string>;
   categories: ProjectCategory[];
@@ -34,10 +34,10 @@ export type Project = {
   outcomes?: Localized<string[]>;
   githubUrl?: string;
   liveUrl?: string;
+  /** Locale-relative path when the project lives on this site, e.g. "/apps/ios-guide". */
+  appPath?: string;
   /** Locale-relative path to the app's privacy policy, e.g. "/privacy/steporbit". */
   privacyPath?: string;
-  /** Locale-relative path to the app's support page, e.g. "/support/mindcrown". */
-  supportPath?: string;
   featured: boolean;
 };
 

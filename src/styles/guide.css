@@ -1,0 +1,227 @@
+/*
+ * iOS guide: long-form typography, code colours and the reading mode.
+ * Sizes are in em so the reading mode can scale the whole lesson at once.
+ */
+:root {
+  --guide-ok: light-dark(#14602a, #4ade80);
+  --guide-bad: light-dark(#a3150d, #fca5a5);
+}
+
+.guide-prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.guide-prose p,
+.guide-prose ol,
+.guide-prose ul {
+  max-width: 68ch;
+  color: var(--color-muted);
+}
+
+.guide-prose .guide-lead {
+  font-size: 1.15em;
+  line-height: 1.6;
+  color: var(--color-fg);
+}
+
+.guide-prose strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+.guide-prose h2,
+.guide-prose h3,
+.guide-prose h4 {
+  color: var(--color-fg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.guide-prose h2 {
+  font-size: clamp(1.75em, 1.3em + 1.6vw, 2.5em);
+}
+
+.guide-prose h3 {
+  font-size: 1.25em;
+}
+
+.guide-prose h4 {
+  font-size: 1.15em;
+}
+
+.guide-prose ol,
+.guide-prose ul {
+  padding-left: 1.4em;
+}
+
+.guide-prose ol {
+  list-style: decimal;
+}
+
+.guide-prose ul {
+  list-style: disc;
+}
+
+.guide-prose li + li {
+  margin-top: 0.5em;
+}
+
+.guide-prose li::marker {
+  color: var(--color-accent);
+}
+
+.guide-flow > * + * {
+  margin-top: 1em;
+}
+
+.guide-flow > * + h4 {
+  margin-top: 2.2em;
+}
+
+.guide-prose code:not(pre code) {
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface-2);
+  padding: 0.1em 0.35em;
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.guide-code {
+  border-radius: 1rem;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.guide-code pre {
+  overflow-x: auto;
+  padding: 1rem;
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.7;
+  tab-size: 4;
+}
+
+.guide-code pre:focus-visible {
+  outline-offset: -3px;
+}
+
+.guide-terms > div {
+  display: grid;
+  gap: 0.25em 1.25em;
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 0.8em;
+}
+
+@media (width >= 40rem) {
+  .guide-terms > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.guide-terms dt {
+  color: var(--color-fg);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.guide-terms dd {
+  color: var(--color-muted);
+}
+
+.guide-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.guide-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-disclosure > summary::after {
+  flex: none;
+  color: var(--color-accent);
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.guide-disclosure[open] > summary::after {
+  content: "\2212";
+}
+
+/* ---- Reading mode ----
+ * ReadingMode sets data-reading on <html> and data-current on one lesson, so
+ * the same server-rendered markup is reused: nothing is duplicated.
+ */
+html[data-reading] body > header,
+html[data-reading] body > footer,
+html[data-reading] [data-reading-hide],
+html[data-reading] [data-lesson]:not([data-current]) {
+  display: none !important;
+}
+
+html[data-reading] {
+  scroll-padding-top: 5rem;
+}
+
+html[data-reading] body {
+  background: var(--color-bg);
+}
+
+html[data-reading] [data-reading-layout] {
+  display: block;
+  max-width: 44rem;
+  padding-block: 5rem 8rem;
+}
+
+html[data-reading] [data-lesson] {
+  border: 0;
+  padding-block: 0;
+}
+
+html[data-reading] .guide-prose {
+  font-size: calc(1.125rem * var(--reading-scale, 1));
+  line-height: var(--reading-leading, 1.7);
+}
+
+html[data-reading] .guide-prose p,
+html[data-reading] .guide-prose li,
+html[data-reading] .guide-prose dd {
+  color: var(--color-fg);
+}
+
+html[data-reading-theme="sepia"] {
+  --color-bg: #f6efe2;
+  --color-surface: #eee5d5;
+  --color-surface-2: #e8decb;
+  --color-fg: #2b2419;
+  --color-muted: #574b39;
+  --color-accent: #1d4ed8;
+  --color-accent-strong: #1d4ed8;
+  --color-raised: #fbf6ec;
+  --color-swift: #a8321b;
+  --color-line: rgb(43 36 25 / 0.16);
+  --color-line-strong: rgb(43 36 25 / 0.32);
+  color-scheme: light;
+}
+
+html[data-reading-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-reading-theme="dark"] {
+  color-scheme: dark;
+}

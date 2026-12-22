@@ -1,9 +1,9 @@
 import type { Project } from "@/types/content";
-import { mindcrown } from "./mindcrown";
+import { iosGuide } from "./ios-guide";
 import { steporbit } from "./steporbit";
 
 /**
- * Every project shown on the site, newest first.
+ * Every project shown on the site, in the order they are listed.
  * To add one, create a file next to this one and append it here.
  */
-export const projects: Project[] = [mindcrown, steporbit];
+export const projects: Project[] = [iosGuide, steporbit];

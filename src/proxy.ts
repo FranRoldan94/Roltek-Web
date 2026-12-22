@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale, localeCookie, locales, matchLocale, type Locale } from "@/i18n/config";
 import { projects } from "@/content/projects";
+import { guideSlugs } from "@/content/guides/ios/slugs";
 
 const projectSlugs = new Set(projects.map((project) => project.slug));
 
@@ -13,6 +14,9 @@ const publishedPosts = new Set<string>(JSON.parse(process.env.PUBLISHED_POSTS ??
  * the status a real 404. Drafts and new articles are only checked in production.
  */
 function isMissingDetail(locale: Locale, pathname: string) {
+  const guide = pathname.match(/^\/[^/]+\/apps\/ios-guide\/([^/]+)$/);
+  if (guide) return !guideSlugs.includes(guide[1]);
+
   const match = pathname.match(/^\/[^/]+\/(projects|blog)\/([^/]+)$/);
   if (!match) return false;
   const [, section, slug] = match;

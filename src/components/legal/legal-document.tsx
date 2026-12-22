@@ -19,10 +19,9 @@ function fill(text: string) {
   return text.replace(/\{(\w+)\}/g, (match, key: string) => placeholders[key] ?? match);
 }
 
-/** Numbered sections shared by the privacy policy and the legal notice. */
+/** Sections shared by the privacy policy and the legal notice. */
 export function LegalDocument({
   locale,
-  eyebrow,
   title,
   updatedLabel,
   lastUpdated,
@@ -30,7 +29,6 @@ export function LegalDocument({
   children,
 }: {
   locale: Locale;
-  eyebrow: string;
   title: string;
   updatedLabel: string;
   lastUpdated: string;
@@ -39,34 +37,29 @@ export function LegalDocument({
 }) {
   return (
     <>
-      <PageHeader eyebrow={eyebrow} title={title}>
-        <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+      <PageHeader title={title}>
+        <p className="mt-4 text-muted">
           {updatedLabel}: <time dateTime={lastUpdated}>{formatDate(lastUpdated, locale)}</time>
         </p>
       </PageHeader>
 
-      <div className="container-site py-16 sm:py-24">
-        <div className="max-w-3xl space-y-12">
+      <div className="container-site pb-24 pt-12">
+        <div className="max-w-2xl space-y-10">
           {children}
-          {sections.map((section, i) => (
-            <section key={section.title} className="grid gap-4 sm:grid-cols-[4rem_1fr]">
-              <span className="font-mono text-xs text-accent sm:pt-2">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h2 className="text-xl font-semibold tracking-tight">{section.title}</h2>
-                <div className="mt-3 space-y-3 leading-relaxed text-muted">
-                  {section.body.map((paragraph) => (
-                    <p key={paragraph}>{fill(paragraph)}</p>
-                  ))}
-                </div>
+          {sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="text-xl font-semibold tracking-tight">{section.title}</h2>
+              <div className="mt-3 space-y-3 leading-relaxed text-muted">
+                {section.body.map((paragraph) => (
+                  <p key={paragraph}>{fill(paragraph)}</p>
+                ))}
               </div>
             </section>
           ))}
-          <p className="border-t border-line pt-8 font-mono text-sm">
+          <p className="border-t border-line pt-8">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+              className="text-accent underline-offset-4 hover:underline"
             >
               {siteConfig.email}
             </a>
