@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 
 export type NavItem = { href: string; label: string };
@@ -16,28 +15,20 @@ export function NavLinks({ items, label }: { items: NavItem[]; label: string }) 
 
   return (
     <nav aria-label={label} className="hidden md:block">
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-8 text-sm">
         {items.map((item) => {
           const active = isActivePath(pathname, item.href);
           return (
-            <li key={item.href} className="relative">
+            <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative block px-3 py-2 text-sm transition-colors",
-                  active ? "text-fg" : "text-muted hover:text-fg",
+                  "block py-3 transition-colors",
+                  active ? "font-medium text-fg" : "text-muted hover:text-fg",
                 )}
               >
                 {item.label}
-                {active && (
-                  <m.span
-                    layoutId="nav-indicator"
-                    aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-px h-px bg-accent"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
               </Link>
             </li>
           );

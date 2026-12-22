@@ -32,7 +32,6 @@ export default async function LegalPage() {
   return (
     <LegalDocument
       locale={locale}
-      eyebrow={legal.eyebrow}
       title={legal.title}
       updatedLabel={legal.updated}
       lastUpdated={LAST_UPDATED}
@@ -41,7 +40,7 @@ export default async function LegalPage() {
       <dl className="grid gap-x-8 gap-y-3 border border-line p-6 text-sm sm:grid-cols-[auto_1fr]">
         {details.map((item) => (
           <div key={item.label} className="contents">
-            <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted sm:pt-0.5">
+            <dt className="text-sm text-muted sm:pt-0.5">
               {item.label}
             </dt>
             <dd>{item.value}</dd>

@@ -58,7 +58,7 @@ export function LessonNav({ items, label }: { items: Item[]; label: string }) {
 
   return (
     <div data-reading-hide>
-      <details className="guide-disclosure rounded-xl border border-line bg-surface px-4 lg:hidden">
+      <details className="guide-disclosure rounded-2xl bg-surface px-4 lg:hidden">
         <summary className="text-sm font-medium">
           {label} ({items.length})
         </summary>
@@ -70,7 +70,7 @@ export function LessonNav({ items, label }: { items: Item[]; label: string }) {
         aria-label={label}
         className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto lg:block"
       >
-        <p className="mb-4 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
+        <p className="mb-4 text-sm text-muted">
           {label}
         </p>
         {list}

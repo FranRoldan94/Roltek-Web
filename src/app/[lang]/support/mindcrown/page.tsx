@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/support/mindcrown",
     title: mindcrownSupport.metaTitle,
     description: mindcrownSupport.metaDescription,
+    // Discontinued app: the address keeps working, but it is no longer promoted.
+    noindex: true,
   });
 }
 
@@ -24,7 +26,6 @@ export default async function MindcrownSupportPage() {
   return (
     <LegalDocument
       locale={locale}
-      eyebrow={mindcrownSupport.eyebrow}
       title={mindcrownSupport.title}
       updatedLabel={mindcrownSupport.updated}
       lastUpdated={LAST_UPDATED}

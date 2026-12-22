@@ -6,7 +6,7 @@ const es: Dictionary = {
   meta: {
     title: "ROLTEK — Ingeniería de software por Fran Roldán",
     description:
-      "ROLTEK es la marca de ingeniería de software de Fran Roldán: aplicaciones web, productos móviles nativos y sistemas digitales bien construidos.",
+      "ROLTEK es la marca de ingeniería de software de Fran Roldán: aplicaciones web, apps nativas y una guía gratuita para aprender desarrollo iOS con Swift y SwiftUI.",
   },
   a11y: {
     skipToContent: "Saltar al contenido",
@@ -19,17 +19,15 @@ const es: Dictionary = {
   },
   nav: {
     home: "Inicio",
+    guide: "Guía iOS",
     projects: "Proyectos",
     about: "Sobre mí",
     blog: "Blog",
     contact: "Contacto",
   },
   common: {
-    contactCta: "Hablemos",
-    viewProject: "Ver caso de estudio",
-    allProjects: "Todos los proyectos",
+    viewProject: "Más información",
     readMore: "Leer artículo",
-    backTo: "Volver a",
     year: "Año",
     status: "Estado",
     stack: "Stack",
@@ -64,86 +62,85 @@ const es: Dictionary = {
     engineering: "Ingeniería",
   },
   hero: {
-    eyebrow: "Ingeniería de software · Productos digitales",
     titleLine1: "Construyo software.",
     titleLine2: "Diseño experiencias.",
-    subtitle:
-      "Soy Fran Roldán, desarrollador de software. Diseño y construyo experiencias digitales, aplicaciones web y productos móviles con una mentalidad centrada en la ingeniería.",
-    primaryCta: "Explorar proyectos",
-    secondaryCta: "Sobre mí",
-    diagramLabel:
-      "Diagrama abstracto de un sistema de software: un cliente conectado mediante una API a servicios y datos.",
+    text: "Soy desarrollador full-stack. Trabajo con React, TypeScript, Java y Spring Boot, y me estoy especializando en apps nativas para iOS.",
+    primaryCta: "Ver mis proyectos",
+    phoneLabel: "Portfolio en la pantalla de inicio de un iPhone",
+  },
+  course: {
+    text: "Swift, SwiftUI, arquitectura y diseño de sistemas, explicados a fondo para quien ya programa en web o backend. Con ejercicios resueltos, simuladores y modo lectura para el móvil.",
+    start: "Empezar por el módulo 1",
+    explore: "Ver la guía completa",
+    facts: "{n} conceptos. Gratis y sin registro.",
+    inside: "Se aprende haciendo.",
+    codeLabel: "Código SwiftUI que calcula el total",
+    tiles: {
+      code: {
+        title: "Entiende cada línea.",
+        text: "El total no se guarda: sale del estado, y por eso siempre cuadra. Cada concepto te cuenta de dónde viene y por qué funciona.",
+      },
+      reading: {
+        title: "Modo lectura.",
+        text: "Un concepto cada vez, con el tamaño y el fondo que prefieras. Pensado para el móvil.",
+      },
+      simulators: {
+        title: "{n} simuladores.",
+        text: "Toca, rompe y arregla para ver qué pasa por dentro: memoria, estado, sincronización.",
+      },
+      exercises: {
+        title: "Ejercicios resueltos.",
+        text: "Cada concepto termina con un ejercicio, su solución explicada y una pregunta.",
+      },
+      progress: {
+        title: "A tu ritmo.",
+        text: "Tu progreso se guarda en tu navegador. Sin cuenta y sin enviar nada.",
+      },
+    },
+    path: "Cuatro fases, del primer tipo al nivel senior.",
+    phases: [
+      "Swift y SwiftUI desde cero, mientras construyes una app.",
+      "UIKit, datos locales, integración continua y publicación en la App Store.",
+      "Rendimiento, falta de conexión y código que escribieron otras personas.",
+      "Diseño de sistemas, decisiones técnicas y mentoría.",
+    ],
+    demo: {
+      label: "Demostración de la app de gastos",
+      title: "Mis gastos",
+      total: "Total de hoy",
+      items: ["Café", "Bocadillo", "Metro"],
+      less: "Quitar: {name}",
+      more: "Añadir: {name}",
+    },
   },
   featured: {
-    index: "01",
-    label: "Trabajo seleccionado",
-    title: "Productos construidos de principio a fin.",
-    intro:
-      "Desde la primera decisión de arquitectura hasta el último detalle de interacción. Cada proyecto se documenta como un caso de estudio.",
-    moreSoon: "Más proyectos en camino",
-    moreSoonText:
-      "Aquí se publicarán nuevos productos y trabajo open source a medida que vean la luz.",
+    title: "Proyectos destacados.",
   },
-  expertise: {
-    index: "02",
-    label: "Especialidad",
+  person: {
     title: "Donde más valor aporto.",
+    text: "Me gusta tener la visión completa: del modelo de datos al último detalle de la interfaz.",
     items: [
       {
-        title: "Software Engineering",
+        title: "Ingeniería de software",
         description:
           "Código limpio, tipado y probado. Decisiones documentadas para que el sistema pueda crecer sin miedo.",
-        tags: ["TypeScript", "Java", "Testing", "Code review"],
       },
       {
-        title: "Web Applications",
+        title: "Aplicaciones web",
         description:
           "Interfaces rápidas y accesibles con React y Next.js, diseñadas en torno a flujos de usuario reales.",
-        tags: ["React", "Next.js", "Tailwind CSS", "Accesibilidad"],
       },
       {
-        title: "Native Mobile Development",
+        title: "Apps nativas",
         description:
           "Apps nativas para plataformas Apple y Android, respetando las convenciones de cada ecosistema.",
-        tags: ["Swift", "SwiftUI", "Kotlin", "watchOS"],
       },
       {
-        title: "Architecture & APIs",
+        title: "Arquitectura y APIs",
         description:
           "Backends y APIs con límites claros, contratos predecibles y margen para escalar.",
-        tags: ["Spring Boot", "REST", "Modelado de datos", "Integración"],
       },
     ],
-  },
-  philosophy: {
-    index: "03",
-    label: "Filosofía",
-    title: "El buen software es más que código.",
-    lead: "El código es el material. Lo que importa es lo que hace posible y cuánto tiempo sigue funcionando bien.",
-    principles: [
-      {
-        title: "Arquitectura",
-        text: "La estructura decide lo fácil que será el siguiente cambio. Diseño los límites antes de escribir funcionalidades.",
-      },
-      {
-        title: "Rendimiento",
-        text: "La velocidad es una funcionalidad. Medida, presupuestada y protegida desde el primer commit.",
-      },
-      {
-        title: "Experiencia de usuario",
-        text: "Cada decisión técnica termina en una persona usando el producto. Esa es la prueba real.",
-      },
-      {
-        title: "Mantenibilidad",
-        text: "El software vive durante años. El código legible y la documentación honesta son una forma de respeto.",
-      },
-    ],
-  },
-  now: {
-    index: "04",
-    label: "En construcción",
-    title: "En el banco de trabajo.",
-    viewCase: "Caso de estudio",
   },
   contactCta: {
     titleLine1: "¿Tienes algo en mente?",
@@ -152,10 +149,7 @@ const es: Dictionary = {
     emailCta: "Escribir un email",
   },
   footer: {
-    tagline:
-      "Ingeniería de software y productos digitales por Fran Roldán.",
     navigation: "Navegación",
-    elsewhere: "En otros sitios",
     rights: "Todos los derechos reservados.",
     privacy: "Privacidad",
     legal: "Aviso legal",
@@ -174,7 +168,7 @@ const es: Dictionary = {
     ],
     roltekTitle: "Por qué ROLTEK",
     roltekText:
-      "ROLTEK es mi marca personal de ingeniería y el paraguas de los productos que construyo. Un nombre que deja que el trabajo hable primero, y un hogar para futuras apps como StepOrbit.",
+      "ROLTEK es mi marca personal de ingeniería y el paraguas de los productos que construyo. Un nombre que deja que el trabajo hable primero, y el hogar de la guía de iOS y de futuras apps como StepOrbit.",
     philosophyTitle: "Cómo trabajo",
     philosophy: [
       {
@@ -197,28 +191,19 @@ const es: Dictionary = {
       { group: "Móvil", items: ["Swift", "SwiftUI", "Kotlin"] },
     ],
     card: {
-      name: "Nombre",
-      role: "Rol",
-      brand: "Marca",
       roleValue: "Desarrollador de software full-stack",
     },
-    linksTitle: "Encuéntrame",
   },
   projects: {
     metaTitle: "Proyectos de software",
     metaDescription:
       "Proyectos y productos diseñados y desarrollados por Fran Roldán bajo ROLTEK.",
     eyebrow: "Proyectos",
-    title: "Trabajo, documentado.",
+    title: "Proyectos.",
     intro:
-      "Productos y experimentos construidos de principio a fin. Cada uno con su contexto, sus decisiones y sus compromisos.",
-    filterLabel: "Filtrar por categoría",
-    empty: "Todavía no hay proyectos en esta categoría.",
-    count: "proyectos",
-    countOne: "proyecto",
+      "Una guía para aprender iOS y apps nativas, hechas de principio a fin.",
   },
   project: {
-    overview: "Resumen",
     challenges: "Retos",
     solutions: "Enfoque",
     outcomes: "Resultados",
@@ -226,10 +211,7 @@ const es: Dictionary = {
     inProgressNote:
       "Este proyecto está en desarrollo activo. Este caso de estudio crecerá a medida que evolucione.",
     next: "Siguiente proyecto",
-    privacy: "Privacidad",
     privacyLink: "Política de privacidad de la app",
-    support: "Soporte",
-    supportLink: "Ayuda y contacto",
   },
   blog: {
     metaTitle: "Blog",

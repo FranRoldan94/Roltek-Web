@@ -24,7 +24,6 @@ export default async function PrivacyPage() {
   return (
     <LegalDocument
       locale={locale}
-      eyebrow={privacy.eyebrow}
       title={privacy.title}
       updatedLabel={privacy.updated}
       lastUpdated={LAST_UPDATED}

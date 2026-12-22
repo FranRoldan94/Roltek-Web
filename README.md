@@ -2,7 +2,7 @@
 
 Web oficial de [ROLTEK](https://roltek.es), la marca de ingeniería de software de Fran Roldán.
 
-Next.js 16 (App Router, Cache Components) · TypeScript estricto · Tailwind CSS 4 · MDX · Motion.
+Next.js 16 (App Router, Cache Components) · TypeScript estricto · Tailwind CSS 4 · MDX.
 
 ## Desarrollo
 
@@ -28,20 +28,32 @@ src/
   app/[lang]/        rutas (home, about, projects, blog, contact, privacy, feed.xml, OG image)
   app/               sitemap, robots, icono y 404 global
   components/
-    ui/              primitivas (botones, etiquetas, reveal, spotlight…)
+    ui/              primitivas (botones, etiquetas, reveal…)
     layout/          header, footer, navegación, selector de idioma
     sections/        secciones de la home
     projects/ blog/  componentes de cada dominio
-  config/            marca y enlaces (site.ts), navegación, "Currently building" (now.ts)
+  config/            marca y enlaces (site.ts), navegación
   content/           proyectos (TS tipado) y artículos (MDX)
   i18n/              locales, diccionarios y carga por idioma
   lib/               SEO, carga de contenido, utilidades
   types/             modelos de contenido
 ```
 
+## Diseño
+
+Minimalista y con el tema claro u oscuro del sistema. Los colores están en `src/styles/globals.css` como `light-dark(claro, oscuro)`: usa siempre los tokens (`bg-surface`, `text-muted`…) y funcionarán en los dos temas y en el modo lectura. En dispositivos Apple se usa San Francisco; en el resto, Geist.
+
+## TypeScript
+
+`tsc` y `next build` usan TypeScript 7 (`@typescript/native`). El paquete `typescript` es la API de la versión 6, que ESLint todavía necesita. Cuando typescript-eslint admita la 7, basta con volver a un único `typescript`.
+
+## URL que se conservan
+
+`/privacy/mindcrown` y `/support/mindcrown` siguen publicadas, sin enlaces y con `noindex`, porque pueden estar enlazadas desde fuera. `/projects/mindcrown` redirige a `/projects` (`next.config.ts`).
+
 ## Contenido
 
-**Proyecto nuevo:** crea `src/content/projects/<slug>.ts` con el tipo `Project` y añádelo a `src/content/projects/index.ts`. Los textos llevan versión `es` y `en`. Si no hay `coverImage`, se usa una ilustración (`visual`).
+**Proyecto nuevo:** crea `src/content/projects/<slug>.ts` con el tipo `Project` y añádelo a `src/content/projects/index.ts`. Los textos llevan versión `es` y `en`. Si no hay `coverImage`, se usa una ilustración (`visual`). Con `featured: true` sale también en la portada; la guía de iOS tiene allí su propia sección (`components/sections/course.tsx`).
 
 **Artículo nuevo:** crea `src/content/blog/<slug>/es.mdx` y/o `en.mdx` exportando sus metadatos:
 
@@ -55,8 +67,6 @@ export const metadata = {
 ```
 
 El tiempo de lectura, la tabla de contenidos (a partir de `##` y `###`), el sitemap y el RSS se generan solos. Con `draft: true` el artículo solo se ve en `pnpm dev`; `mdx-style-guide` es un borrador interno para revisar estilos.
-
-**"Currently building":** edita `src/config/now.ts`.
 
 **Redes sociales:** añádelas en `socials` dentro de `src/config/site.ts`.
 

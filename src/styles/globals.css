@@ -1,43 +1,41 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #09090b;
-  --color-surface: #111115;
-  --color-surface-2: #17171c;
-  --color-fg: #fafafa;
-  --color-muted: #a1a1aa;
-  /* Decorative only: below AA for body text on bg. */
-  --color-faint: #52525b;
-  --color-accent: #3b82f6;
-  /* Fills behind white text (5.2:1). */
-  --color-accent-strong: #2563eb;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
+/* Light and dark values side by side; the system setting picks one through color-scheme. */
+@theme static {
+  --color-bg: light-dark(#ffffff, #000000);
+  --color-surface: light-dark(#f5f5f7, #161617);
+  --color-surface-2: light-dark(#e8e8ed, #2c2c2e);
+  /* Cards placed on a surface. */
+  --color-raised: light-dark(#ffffff, #232326);
+  --color-fg: light-dark(#1d1d1f, #f5f5f7);
+  --color-muted: light-dark(#66666b, #a1a1a6);
+  --color-accent: light-dark(#0066cc, #2997ff);
+  /* Fills behind white text (4.7:1). */
+  --color-accent-strong: #0071e3;
+  /* Swift orange, darkened on light backgrounds to stay readable. */
+  --color-swift: light-dark(#c2391f, #ff7a5c);
+  --color-line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+  --color-line-strong: light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.28));
+  /* Body of the drawn devices, and the ring on the watch. */
+  --color-phone: light-dark(#1d1d1f, #3a3a3c);
+  --color-ring: #2997ff;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: ui-monospace, var(--font-geist-mono), monospace;
 
-  --text-display: clamp(2.625rem, 1.3rem + 4.1vw, 5rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.045em;
-  --text-headline: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
-  --text-headline--line-height: 1.02;
-  --text-headline--letter-spacing: -0.035em;
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.03em;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-}
-
-@keyframes pulse-path {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  8% { opacity: 1; }
-  60% { stroke-dashoffset: 0; opacity: 1; }
-  75%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light dark;
   }
 
   html {
@@ -55,25 +53,24 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: rgb(59 130 246 / 0.35);
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
     color: var(--color-fg);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 }
 
 @utility container-site {
   width: 100%;
-  max-width: 80rem;
+  max-width: 70rem;
   margin-inline: auto;
   padding-inline: 1rem;
 
@@ -84,14 +81,6 @@
   @media (width >= 64rem) {
     padding-inline: 2.5rem;
   }
-}
-
-/* Faint engineering grid used behind hero and visuals. */
-@utility bg-blueprint {
-  background-image:
-    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 @utility text-balance {
@@ -151,7 +140,7 @@
     }
 
     & ul {
-      list-style: square;
+      list-style: disc;
     }
 
     & ol {
@@ -208,6 +197,10 @@
       line-height: 1.7;
     }
 
+    & pre span {
+      color: light-dark(var(--shiki-light), var(--shiki-dark));
+    }
+
     & pre [data-line] {
       padding: 0 1rem;
     }
@@ -245,28 +238,12 @@
   }
 }
 
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .animate-rise {
     animation: rise 0.9s var(--ease-out-expo) both;
     animation-delay: var(--delay, 0ms);
   }
 
-  .animate-draw {
-    stroke-dasharray: 1;
-    animation: draw 1.6s var(--ease-out-expo) both;
-    animation-delay: var(--delay, 0ms);
-  }
-
-  .animate-pulse-path {
-    animation: pulse-path 6s var(--ease-out-expo) infinite;
-    animation-delay: var(--delay, 0ms);
-  }
 }
 
 /* Scroll reveal (see Reveal and RevealObserver). Hidden only once JS is ready. */
@@ -284,8 +261,15 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-pulse-path {
-    display: none;
-  }
+/* Swift code: Xcode's colours, adjusted for contrast. */
+:root {
+  --code-keyword: light-dark(#9b2393, #f472b6);
+  --code-string: light-dark(#a3150d, #fca5a5);
+  --code-comment: light-dark(#4f5963, #a1a1a6);
+  --code-type: light-dark(#3900a0, #c4b5fd);
 }
+
+.swift-code .k { color: var(--code-keyword); }
+.swift-code .s { color: var(--code-string); }
+.swift-code .c { color: var(--code-comment); }
+.swift-code .t { color: var(--code-type); }

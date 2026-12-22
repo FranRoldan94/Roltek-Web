@@ -2,7 +2,7 @@ import type { Project } from "@/types/content";
 
 export const iosGuide: Project = {
   slug: "ios-guide",
-  title: "iOS Guide",
+  title: { es: "Guía iOS", en: "iOS guide" },
   description: {
     es: "Guía interactiva para aprender desarrollo iOS nativo viniendo de web o backend.",
     en: "An interactive guide to native iOS development for web and backend developers.",
@@ -15,7 +15,7 @@ export const iosGuide: Project = {
   technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   year: 2026,
   status: "live",
-  visual: "chapters",
+  visual: "phone",
   appPath: "/apps/ios-guide",
   featured: false,
 };

@@ -34,7 +34,7 @@ export function TableOfContents({
 
   return (
     <nav aria-label={label}>
-      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">{label}</p>
+      <p className="text-sm text-muted">{label}</p>
       <ol className="mt-4 space-y-2.5 border-l border-line text-sm">
         {headings.map((heading) => (
           <li key={heading.id} className={cn(heading.level === 3 && "pl-3")}>

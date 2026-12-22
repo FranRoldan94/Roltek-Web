@@ -21,6 +21,6 @@ export default async function Image({ params }: Props) {
     title: guide.home,
     description: guide.title,
     meta: ["Swift", "SwiftUI", "UIKit"],
-    art: "grid",
+    art: "phone",
   });
 }

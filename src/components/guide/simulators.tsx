@@ -37,9 +37,9 @@ function Frame({
   return (
     <section
       aria-labelledby={id}
-      className="guide-prose rounded-2xl border border-line-strong bg-surface/60 p-5 sm:p-8"
+      className="guide-prose rounded-3xl border border-line-strong p-5 sm:p-8"
     >
-      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] !text-accent">{guide.sim.label}</p>
+      <p className="!text-[0.9em] font-semibold !text-swift">{guide.sim.label}</p>
       <Title id={id} className="mt-3 !text-[clamp(1.5rem,1.2rem+1.4vw,2.25rem)]">
         {t.title}
       </Title>

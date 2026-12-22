@@ -2,7 +2,7 @@ import type { Project } from "@/types/content";
 
 export const steporbit: Project = {
   slug: "steporbit",
-  title: "StepOrbit",
+  title: { es: "StepOrbit", en: "StepOrbit" },
   description: {
     es: "Aplicación para Apple Watch orientada al seguimiento de pasos.",
     en: "An Apple Watch app focused on step tracking.",
@@ -15,7 +15,7 @@ export const steporbit: Project = {
   technologies: ["Swift", "SwiftUI", "watchOS"],
   year: 2026,
   status: "in-development",
-  visual: "orbit",
+  visual: "watch",
   privacyPath: "/privacy/steporbit",
   featured: true,
 };

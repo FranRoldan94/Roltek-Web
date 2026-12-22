@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Typographic wordmark: ROLTEK followed by an accent "node". */
+/** Typographic wordmark. */
 export function Logo({
   href,
   label,
@@ -16,15 +16,11 @@ export function Logo({
       href={href}
       aria-label={label}
       className={cn(
-        "group inline-flex items-center gap-1.5 font-mono text-sm font-semibold tracking-[0.28em] text-fg",
+        "inline-flex min-h-11 items-center text-[1.0625rem] font-semibold tracking-tight text-fg",
         className,
       )}
     >
       ROLTEK
-      <span
-        aria-hidden="true"
-        className="size-1.5 bg-accent transition-transform duration-500 ease-out-expo group-hover:rotate-45"
-      />
     </Link>
   );
 }

@@ -90,7 +90,7 @@ const guide: GuideText = {
     smaller: "Reducir texto",
     larger: "Ampliar texto",
     theme: "Color de fondo",
-    themes: { dark: "Oscuro", sepia: "Sepia", light: "Claro" },
+    themes: { auto: "Auto", light: "Claro", sepia: "Sepia", dark: "Oscuro" },
     leading: "Espacio entre líneas",
     leadings: ["Compacto", "Normal", "Amplio"],
     finish: "Terminar",

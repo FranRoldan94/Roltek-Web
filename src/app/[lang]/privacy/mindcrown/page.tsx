@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/privacy/mindcrown",
     title: mindcrownPrivacy.metaTitle,
     description: mindcrownPrivacy.metaDescription,
+    // Discontinued app: the address keeps working, but it is no longer promoted.
+    noindex: true,
   });
 }
 
@@ -24,7 +26,6 @@ export default async function MindcrownPrivacyPage() {
   return (
     <LegalDocument
       locale={locale}
-      eyebrow={mindcrownPrivacy.eyebrow}
       title={mindcrownPrivacy.title}
       updatedLabel={mindcrownPrivacy.updated}
       lastUpdated={LAST_UPDATED}

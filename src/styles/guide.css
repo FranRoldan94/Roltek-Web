@@ -3,12 +3,8 @@
  * Sizes are in em so the reading mode can scale the whole lesson at once.
  */
 :root {
-  --guide-keyword: #f472b6;
-  --guide-string: #fca5a5;
-  --guide-comment: #9ca3af;
-  --guide-type: #c4b5fd;
-  --guide-ok: #4ade80;
-  --guide-bad: #fca5a5;
+  --guide-ok: light-dark(#14602a, #4ade80);
+  --guide-bad: light-dark(#a3150d, #fca5a5);
 }
 
 .guide-prose {
@@ -66,7 +62,7 @@
 }
 
 .guide-prose ul {
-  list-style: square;
+  list-style: disc;
 }
 
 .guide-prose li + li {
@@ -97,8 +93,7 @@
 }
 
 .guide-code {
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
+  border-radius: 1rem;
   background: var(--color-surface);
   overflow: hidden;
 }
@@ -116,11 +111,6 @@
 .guide-code pre:focus-visible {
   outline-offset: -3px;
 }
-
-.guide-code .k { color: var(--guide-keyword); }
-.guide-code .s { color: var(--guide-string); }
-.guide-code .c { color: var(--guide-comment); }
-.guide-code .t { color: var(--guide-type); }
 
 .guide-terms > div {
   display: grid;
@@ -221,30 +211,17 @@ html[data-reading-theme="sepia"] {
   --color-muted: #574b39;
   --color-accent: #1d4ed8;
   --color-accent-strong: #1d4ed8;
+  --color-raised: #fbf6ec;
+  --color-swift: #a8321b;
   --color-line: rgb(43 36 25 / 0.16);
   --color-line-strong: rgb(43 36 25 / 0.32);
   color-scheme: light;
 }
 
 html[data-reading-theme="light"] {
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-surface-2: #ececef;
-  --color-fg: #18181b;
-  --color-muted: #52525b;
-  --color-accent: #1d4ed8;
-  --color-accent-strong: #1d4ed8;
-  --color-line: rgb(0 0 0 / 0.12);
-  --color-line-strong: rgb(0 0 0 / 0.26);
   color-scheme: light;
 }
 
-html[data-reading-theme="sepia"],
-html[data-reading-theme="light"] {
-  --guide-keyword: #9b2393;
-  --guide-string: #a3150d;
-  --guide-comment: #4f5963;
-  --guide-type: #3900a0;
-  --guide-ok: #14602a;
-  --guide-bad: #a3150d;
+html[data-reading-theme="dark"] {
+  color-scheme: dark;
 }

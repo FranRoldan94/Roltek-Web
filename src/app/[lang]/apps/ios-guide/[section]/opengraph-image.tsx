@@ -26,6 +26,6 @@ export default async function Image({ params }: Props) {
     path: `${guidePath}/${id}`,
     eyebrow: section ? `${guide.home} · ${section.label}` : guide.home,
     title: section?.title ?? guide.importsTitle,
-    art: "grid",
+    art: "phone",
   });
 }

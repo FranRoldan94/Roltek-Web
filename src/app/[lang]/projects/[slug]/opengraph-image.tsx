@@ -1,11 +1,12 @@
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getAllProjects, getProject } from "@/lib/projects";
+import { projects } from "@/content/projects";
+import { getProject } from "@/lib/projects";
 import { ogImageMetadata, renderOgImage, resolveOgLocale } from "@/lib/og";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export function generateStaticParams() {
-  return getAllProjects().map((project) => ({ slug: project.slug }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export function generateImageMetadata({ params }: Props) {
@@ -13,7 +14,7 @@ export function generateImageMetadata({ params }: Props) {
     const { slug } = await params;
     const project = getProject(slug);
     const dict = await getDictionary(locale);
-    return project ? `${project.title} — ${project.description[locale]}` : dict.meta.title;
+    return project ? `${project.title[locale]} — ${project.description[locale]}` : dict.meta.title;
   });
 }
 
@@ -27,9 +28,7 @@ export default async function Image({ params }: Props) {
     return renderOgImage({
       locale,
       path: "/projects",
-      eyebrow: dict.projects.eyebrow,
       title: dict.projects.title,
-      art: "grid",
     });
   }
 
@@ -37,9 +36,9 @@ export default async function Image({ params }: Props) {
     locale,
     path: `/projects/${project.slug}`,
     eyebrow: project.categories.map((c) => dict.categories[c]).join(" · "),
-    title: project.title,
+    title: project.title[locale],
     description: project.description[locale],
     meta: [dict.status[project.status], String(project.year), ...project.technologies.slice(0, 2)],
-    art: project.visual ?? "grid",
+    art: project.visual,
   });
 }

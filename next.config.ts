@@ -41,6 +41,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        // Discontinued project. Its privacy and support pages are still served.
+        source: "/:lang(es|en)/projects/mindcrown/:path*",
+        destination: "/:lang/projects",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -62,7 +72,7 @@ const withMDX = createMDX({
       "rehype-slug",
       [
         "rehype-pretty-code",
-        { theme: "github-dark-dimmed", keepBackground: false },
+        { theme: { light: "github-light", dark: "github-dark" }, keepBackground: false },
       ],
     ],
   },

@@ -31,7 +31,7 @@ export function LanguageSwitcher({
       role="group"
       aria-label={label}
       className={cn(
-        "flex items-center rounded-full border border-line p-0.5 font-mono text-[0.6875rem] uppercase",
+        "items-center gap-1 text-sm uppercase",
         className,
       )}
     >
@@ -46,8 +46,8 @@ export function LanguageSwitcher({
             onClick={() => remember(locale)}
             aria-current={active ? "true" : undefined}
             className={cn(
-              "rounded-full px-2.5 py-1 tracking-[0.12em] transition-colors",
-              active ? "bg-white/[0.08] text-fg" : "text-muted hover:text-fg",
+              "inline-flex min-h-11 min-w-9 items-center justify-center transition-colors",
+              active ? "font-medium text-fg" : "text-muted hover:text-fg",
             )}
           >
             {locale}

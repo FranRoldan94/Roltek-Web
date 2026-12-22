@@ -24,7 +24,6 @@ export default async function StepOrbitPrivacyPage() {
   return (
     <LegalDocument
       locale={locale}
-      eyebrow={steporbitPrivacy.eyebrow}
       title={steporbitPrivacy.title}
       updatedLabel={steporbitPrivacy.updated}
       lastUpdated={LAST_UPDATED}

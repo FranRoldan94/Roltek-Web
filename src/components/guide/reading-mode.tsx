@@ -19,13 +19,13 @@ import { useGuideText } from "./text";
 
 const PARAM = "read";
 
-const themes = ["dark", "sepia", "light"] as const;
+const themes = ["auto", "light", "sepia", "dark"] as const;
 const scales = [0.9, 1, 1.15, 1.3, 1.5, 1.75];
 const leadings = [1.55, 1.7, 2];
 
 type Settings = { theme: (typeof themes)[number]; scale: number; leading: number };
 const settingsStore = createBrowserStore<Settings>("ios-guide-reading", {
-  theme: "dark",
+  theme: "auto",
   scale: 1,
   leading: 1.7,
 });
@@ -150,7 +150,7 @@ export function ReadButton({
       data-reading-trigger={id}
       onClick={() => open(id)}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:bg-white/[0.05]",
+        "inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:bg-surface",
         className,
       )}
     >
@@ -244,7 +244,7 @@ function ReadingControls({ title, position, total, previous, next, onSelect, onC
             {text.exit}
             <span className="sr-only"> {text.exitWhat}</span>
           </button>
-          <p className="font-mono text-xs text-muted" aria-live="polite">
+          <p className="text-sm text-muted" aria-live="polite">
             <span className="sr-only">{title}, </span>
             {fill(text.position, { n: position, total })}
           </p>
@@ -282,7 +282,7 @@ function ReadingControls({ title, position, total, previous, next, onSelect, onC
                 <span aria-hidden="true">A−</span>
                 <span className="sr-only">{text.smaller}</span>
               </button>
-              <span aria-live="polite" className="w-16 text-center font-mono text-sm text-muted">
+              <span aria-live="polite" className="w-16 text-center text-sm text-muted">
                 {Math.round(settings.scale * 100)} %
               </span>
               <button

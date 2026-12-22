@@ -94,7 +94,7 @@ export function GuideSearch({ base, indexUrl }: { base: string; indexUrl: string
                 className="flex min-h-12 items-center justify-between gap-4 py-2 transition-colors hover:text-accent"
               >
                 {entry.title}
-                <span className="shrink-0 font-mono text-xs text-muted">{entry.section}</span>
+                <span className="shrink-0 text-sm text-muted">{entry.section}</span>
               </Link>
             </li>
           ))}

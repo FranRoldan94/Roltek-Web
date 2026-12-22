@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { ogImageMetadata, renderOgImage, resolveOgLocale } from "@/lib/og";
 
@@ -13,9 +14,9 @@ export default async function Image({ params }: Props) {
   return renderOgImage({
     locale,
     path: "/",
-    eyebrow: dict.hero.eyebrow,
+    eyebrow: `${siteConfig.founder} · ${dict.about.card.roleValue}`,
     title: dict.hero.titleLine1,
     titleMuted: dict.hero.titleLine2,
-    art: "diagram",
+    art: "phone",
   });
 }

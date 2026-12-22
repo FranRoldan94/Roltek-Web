@@ -16,9 +16,7 @@ export default async function Image({ params }: Props) {
   return renderOgImage({
     locale,
     path: "/projects",
-    eyebrow: dict.projects.eyebrow,
     title: dict.projects.title,
     description: dict.projects.intro,
-    art: "grid",
   });
 }

@@ -1,7 +1,7 @@
 import type { GuideLesson, GuideReference } from "@/types/guide";
 import type { GuideText } from "@/i18n/dictionaries/guide.en";
 import { fill } from "@/lib/utils";
-import { MonoLabel } from "@/components/ui/mono-label";
+import { Label } from "@/components/ui/label";
 import { Blocks, Code } from "./rich-text";
 import { Inline } from "./inline";
 import { DoneButton } from "./progress";
@@ -16,7 +16,7 @@ type HeaderProps = { id: string; title: string; position: Position; text: GuideT
 function LessonHeader({ id, title, position, text }: HeaderProps) {
   return (
     <div data-reading-hide className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      <MonoLabel as="p">{fill(text.position, position)}</MonoLabel>
+      <Label>{fill(text.position, position)}</Label>
       <ReadButton id={id}>
         {text.reading}<span className="sr-only">: {title}</span>
       </ReadButton>
@@ -76,13 +76,13 @@ export function Lesson({ lesson, position, text, simulator }: LessonProps) {
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-line p-5">
+        <div className="rounded-2xl bg-surface p-5">
           <h3>{text.bridge}</h3>
           <p className="mt-2">
             <Inline text={lesson.bridge} />
           </p>
         </div>
-        <div className="rounded-xl border border-line p-5">
+        <div className="rounded-2xl bg-surface p-5">
           <h3>{text.mistake}</h3>
           <p className="mt-2">
             <Inline text={lesson.mistake} />
@@ -90,7 +90,7 @@ export function Lesson({ lesson, position, text, simulator }: LessonProps) {
         </div>
       </div>
 
-      <details data-deep className="guide-disclosure mt-8 rounded-xl border border-line-strong px-5">
+      <details data-deep className="guide-disclosure mt-8 rounded-2xl border border-line-strong px-5">
         <summary className="py-4">
           <span>
             <span className="block text-[1.15em] font-semibold text-fg">{text.deep}</span>

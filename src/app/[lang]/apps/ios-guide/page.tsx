@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { guides } from "@/content/guides/ios";
 import { guidePath, guidePhases, importsId } from "@/lib/guide";
 import { pageMetadata, personRef, websiteRef } from "@/lib/seo";
 import { absoluteUrl, fill, localizePath } from "@/lib/utils";
 import { JsonLd } from "@/components/ui/json-ld";
-import { MonoLabel } from "@/components/ui/mono-label";
-import { PageHeader } from "@/components/layout/page-header";
+import { Label } from "@/components/ui/label";
 import { ContinueLink, ProgressBar } from "@/components/guide/progress";
+import { GuideFeatures } from "@/components/guide/guide-features";
+import { GuideHero } from "@/components/guide/guide-hero";
 import { GuideSearch } from "@/components/guide/search";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function GuideHomePage() {
   const locale = await getLocale();
-  const { guide } = await getDictionary(locale);
+  const dict = await getDictionary(locale);
+  const { guide, course } = dict;
   const { sections, reference } = guides[locale];
   const base = localizePath(locale, guidePath);
   const lessons = sections.flatMap((section) =>
@@ -56,13 +57,18 @@ export default async function GuideHomePage() {
           })),
         }}
       />
-      <PageHeader eyebrow={guide.eyebrow} title={guide.title} intro={guide.intro}>
-        <div className="mt-8">
-          <ContinueLink lessons={lessons} fallback={`${base}/${sections[0].id}`} />
-        </div>
-      </PageHeader>
+      <GuideHero
+        locale={locale}
+        dict={dict}
+        text={guide.intro}
+        note={fill(course.facts, { n: lessons.length })}
+      >
+        <ContinueLink lessons={lessons} fallback={`${base}/${sections[0].id}`} />
+      </GuideHero>
 
-      <div className="container-site grid gap-12 py-14 lg:grid-cols-2 lg:gap-16">
+      <GuideFeatures dict={dict} />
+
+      <div className="container-site grid gap-12 py-20 lg:grid-cols-2 lg:gap-16">
         <section aria-labelledby="how-title">
           <h2 id="how-title" className="text-2xl font-semibold tracking-tight">
             {guide.how.title}
@@ -85,7 +91,7 @@ export default async function GuideHomePage() {
       <div className="container-site space-y-16 pb-24">
         {guidePhases.map((phase, i) => (
           <section key={phase} aria-labelledby={`phase-${phase}-title`}>
-            <MonoLabel as="p">{fill(guide.phase, { n: phase })}</MonoLabel>
+            <Label>{fill(guide.phase, { n: phase })}</Label>
             <h2 id={`phase-${phase}-title`} className="mt-3 text-3xl font-semibold tracking-tight">
               {guide.phases[i]}
             </h2>
@@ -111,7 +117,7 @@ export default async function GuideHomePage() {
           </section>
         ))}
         <section aria-labelledby="reference-title">
-          <MonoLabel as="p">{guide.importsDetail}</MonoLabel>
+          <Label>{guide.importsDetail}</Label>
           <h2 id="reference-title" className="mt-3 text-3xl font-semibold tracking-tight">
             {guide.importsLabel}
           </h2>
@@ -144,15 +150,9 @@ function SectionCard({
   children?: React.ReactNode;
 }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-surface/40 p-6 transition-colors hover:border-line-strong has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent">
-      <div className="flex items-center justify-between gap-4">
-        <MonoLabel>{label}</MonoLabel>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="size-4 text-muted transition-colors group-hover:text-accent"
-        />
-      </div>
-      <h3 className="mt-4 text-xl font-semibold tracking-tight">
+    <article className="group relative flex h-full flex-col rounded-3xl bg-surface p-6 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent">
+      <Label>{label}</Label>
+      <h3 className="mt-2 text-xl transition-colors group-hover:text-accent font-semibold tracking-tight">
         <Link
           href={href}
           className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"

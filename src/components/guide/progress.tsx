@@ -61,7 +61,7 @@ export function ProgressBar({ ids, label }: { ids: string[]; label: string }) {
   const done = ids.filter((id) => progress[id]).length;
   return (
     <div>
-      <p className="font-mono text-xs text-muted">
+      <p className="text-sm text-muted">
         {fill(text.progress, { done, total: ids.length })}
       </p>
       <div
@@ -96,7 +96,7 @@ export function ContinueLink({
   return (
     <Link
       href={next?.href ?? fallback}
-      className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+      className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-6 py-2 text-[1.0625rem] text-white transition-[filter] hover:brightness-110"
     >
       {next ? fill(text.resume, { title: next.title }) : started ? text.review : text.start}
     </Link>

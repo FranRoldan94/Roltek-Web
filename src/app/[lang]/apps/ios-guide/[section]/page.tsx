@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft } from "lucide-react";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { localeTags } from "@/i18n/config";
 import { guides } from "@/content/guides/ios";
@@ -9,7 +9,7 @@ import { getGuideSection, guidePath, guideSectionIds, importsId, simulatorLesson
 import { pageMetadata, personRef, websiteRef } from "@/lib/seo";
 import { absoluteUrl, localizePath } from "@/lib/utils";
 import { JsonLd } from "@/components/ui/json-ld";
-import { MonoLabel } from "@/components/ui/mono-label";
+import { Label } from "@/components/ui/label";
 import { GuideNav } from "@/components/guide/guide-nav";
 import { Inline } from "@/components/guide/inline";
 import { Lesson, ReferenceLesson } from "@/components/guide/lesson";
@@ -76,21 +76,18 @@ export default async function GuideSectionPage({ params }: Props) {
       />
       <GuideNav current={id} />
 
-      <header data-reading-hide className="container-site pb-12 pt-10 sm:pt-14">
+      <header data-reading-hide className="container-site pb-12 pt-6">
         <Link
           href={base}
-          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-fg"
+          className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline"
         >
-          <ArrowLeft
-            aria-hidden="true"
-            className="size-3.5 transition-transform group-hover:-translate-x-0.5"
-          />
+          <ChevronLeft aria-hidden="true" className="size-4" />
           {guide.home}
         </Link>
-        <MonoLabel as="p" className="mt-8">
+        <Label className="mt-6 text-base">
           {label}
-        </MonoLabel>
-        <h1 className="mt-4 max-w-4xl text-headline font-semibold text-balance">{title}</h1>
+        </Label>
+        <h1 className="mt-2 max-w-4xl text-headline font-semibold text-balance">{title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
           <ReadButton id={items[0].id}>{guide.reading}</ReadButton>
@@ -158,7 +155,7 @@ export default async function GuideSectionPage({ params }: Props) {
       </div>
 
       {section && (
-        <div data-reading-hide className="border-t border-line bg-surface/40">
+        <div data-reading-hide className="bg-surface">
           <section aria-labelledby="project-title" className="container-site max-w-4xl py-16">
             <h2 id="project-title" className="text-3xl font-semibold tracking-tight">
               {guide.project}
@@ -212,7 +209,7 @@ export default async function GuideSectionPage({ params }: Props) {
               <Link
                 key={item.id}
                 href={`${base}/${item.id}`}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-line p-6 transition-colors hover:border-line-strong"
+                className="flex items-center justify-between gap-4 rounded-3xl bg-surface p-6 transition-colors hover:text-accent"
               >
                 {i === 0 && <ArrowLeft aria-hidden="true" className="size-5 shrink-0 text-accent" />}
                 <span className={i === 1 ? "" : "text-right"}>

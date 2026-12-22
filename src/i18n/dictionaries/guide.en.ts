@@ -88,7 +88,7 @@ const guide = {
     smaller: "Smaller text",
     larger: "Larger text",
     theme: "Background colour",
-    themes: { dark: "Dark", sepia: "Sepia", light: "Light" },
+    themes: { auto: "Auto", light: "Light", sepia: "Sepia", dark: "Dark" },
     leading: "Line spacing",
     leadings: ["Tight", "Normal", "Wide"],
     finish: "Finish",

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Rss } from "lucide-react";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getPosts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
@@ -28,12 +27,12 @@ export default async function BlogPage() {
 
   return (
     <>
-      <PageHeader eyebrow={dict.blog.eyebrow} title={dict.blog.title} intro={dict.blog.intro} />
-      <div className="container-site py-16 sm:py-20">
+      <PageHeader title={dict.blog.title} intro={dict.blog.intro} />
+      <div className="container-site pb-28 pt-14">
         {posts.length > 0 ? (
           <PostList posts={posts} locale={locale} dict={dict} />
         ) : (
-          <div className="flex flex-col items-start gap-6 rounded-2xl border border-dashed border-line-strong p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
+          <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-surface p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">{dict.blog.emptyTitle}</h2>
               <p className="mt-3 max-w-md text-muted">{dict.blog.emptyText}</p>
@@ -42,7 +41,6 @@ export default async function BlogPage() {
               href={`/${locale}/feed.xml`}
               variant="secondary"
               prefetch={false}
-              icon={<Rss className="size-4" />}
             >
               RSS
             </ButtonLink>

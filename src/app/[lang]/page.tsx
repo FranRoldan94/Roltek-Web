@@ -4,9 +4,7 @@ import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Hero } from "@/components/sections/hero";
 import { FeaturedWork } from "@/components/sections/featured-work";
-import { Expertise } from "@/components/sections/expertise";
-import { Philosophy } from "@/components/sections/philosophy";
-import { NowBuilding } from "@/components/sections/now-building";
+import { Person } from "@/components/sections/person";
 import { ContactCta } from "@/components/sections/contact-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,9 +30,7 @@ export default async function HomePage() {
       <JsonLd data={homeJsonLd(locale, dict)} />
       <Hero dict={dict} locale={locale} />
       <FeaturedWork dict={dict} locale={locale} />
-      <Expertise dict={dict} />
-      <Philosophy dict={dict} />
-      <NowBuilding dict={dict} locale={locale} />
+      <Person dict={dict} locale={locale} />
       <ContactCta dict={dict} />
     </>
   );
