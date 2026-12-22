@@ -74,6 +74,8 @@ El tiempo de lectura, la tabla de contenidos (a partir de `##` y `###`), el site
 
 **Imágenes Open Graph:** se generan solas para cada página, proyecto y artículo (`opengraph-image.tsx` en cada ruta) con la plantilla de `src/lib/og.tsx`, los dispositivos de `src/lib/og-art.tsx` y las fuentes Geist de `src/assets/fonts/`. No hay que crear ninguna imagen a mano.
 
+**Símbolo:** `src/components/ui/brand-mark.tsx` lo dibuja en la cabecera, el icono de iOS y las imágenes Open Graph. `src/app/icon.svg` y `src/app/favicon.ico` son archivos fijos: si cambia el símbolo, hay que actualizarlos también.
+
 ## Guía de iOS
 
 Vive en `/apps/ios-guide` (`src/app/[lang]/apps/ios-guide/`), en español e inglés. Las lecciones están en `src/content/guides/ios/<idioma>/`: los dos idiomas comparten los `id` de secciones y conceptos, porque el progreso y las URL dependen de ellos. Los textos de la interfaz y de los simuladores están en `src/i18n/dictionaries/guide.*.ts`.

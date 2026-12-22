@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { siteConfig } from "@/config/site";
 import { OgPanel, PANEL, type OgArt } from "@/lib/og-art";
 import { localizePath } from "@/lib/utils";
@@ -60,7 +61,7 @@ type OgImageInput = {
   art?: OgArt;
 };
 
-/** The shared ROLTEK Open Graph card: name, title and, at most, one device. */
+/** The shared ROLTEK Open Graph card: brand, title and, at most, one device. */
 export async function renderOgImage({
   locale,
   path: pagePath,
@@ -73,7 +74,7 @@ export async function renderOgImage({
 }: OgImageInput) {
   const host = new URL(siteConfig.url).host;
   const dict = await getDictionary(locale);
-  const titleSize = titleMuted ? 72 : titleFontSize([title], art !== undefined);
+  const titleSize = titleMuted ? 66 : titleFontSize([title], art !== undefined);
 
   return new ImageResponse(
     (
@@ -103,14 +104,17 @@ export async function renderOgImage({
             left: 0,
             width: art ? ogSize.width - PANEL.width - PANEL_MARGIN : ogSize.width,
             height: ogSize.height,
-            padding: PADDING,
-            paddingRight: art ? 40 : PADDING,
+            // Top and bottom line up with the panel.
+            padding: `${PANEL_MARGIN}px ${art ? 40 : PADDING}px ${PANEL_MARGIN}px ${PADDING}px`,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", fontSize: 28, fontWeight: 600 }}>{siteConfig.name}</div>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 32, fontWeight: 600 }}>
+            <BrandMark size={52} />
+            <span style={{ marginLeft: 16 }}>{siteConfig.name}</span>
+          </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             {eyebrow ? (
@@ -162,7 +166,7 @@ function titleFontSize(lines: string[], narrow: boolean) {
     if (length <= 12) return 96;
     if (length <= 22) return 76;
     if (length <= 40) return 64;
-    return 54;
+    return 50;
   }
   if (length <= 30) return 88;
   if (length <= 60) return 72;
