@@ -7,6 +7,11 @@ export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
+/** Replaces {name} placeholders in a translated text. */
+export function fill(text: string, values: Record<string, string | number>) {
+  return text.replace(/\{(\w+)\}/g, (match, key) => String(values[key] ?? match));
+}
+
 /** Prefixes a locale-relative path ("/projects") with the locale. */
 export function localizePath(locale: Locale, path = "/") {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;

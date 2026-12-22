@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { locales, type Locale } from "@/i18n/config";
 import { getAllProjects } from "@/lib/projects";
 import { getPosts } from "@/lib/blog";
+import { guidePath, guideSectionIds } from "@/lib/guide";
 import { absoluteUrl, localizePath } from "@/lib/utils";
 
 const staticPaths = [
@@ -48,6 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPaths.flatMap((path) => entry(path)),
     ...blogIndex,
     ...getAllProjects().flatMap((project) => entry(`/projects/${project.slug}`)),
+    ...entry(guidePath),
+    ...guideSectionIds.flatMap((id) => entry(`${guidePath}/${id}`)),
     ...posts,
   ];
 }

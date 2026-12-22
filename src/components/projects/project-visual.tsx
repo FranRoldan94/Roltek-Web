@@ -22,7 +22,7 @@ export function ProjectVisual({
     >
       <div className="absolute inset-0 bg-blueprint opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgb(59_130_246/0.14),transparent_55%)]" />
-      {visual === "orbit" ? <Orbit /> : <GridArt />}
+      {visual === "orbit" ? <Orbit /> : visual === "chapters" ? <Chapters /> : <GridArt />}
     </div>
   );
 }
@@ -63,6 +63,46 @@ function Orbit() {
         <circle cx="160" cy="42" r="4" fill="var(--color-accent)" />
         <circle cx="160" cy="42" r="10" fill="rgb(59 130 246 / 0.15)" />
       </g>
+    </svg>
+  );
+}
+
+/** Lessons of the guide: one open, the rest waiting in order. */
+function Chapters() {
+  return (
+    <svg viewBox="0 0 320 200" className="relative w-[70%]">
+      {[0, 1, 2, 3].map((row) => {
+        const active = row === 1;
+        return (
+          <g key={row}>
+            <rect
+              x="20"
+              y={16 + row * 43}
+              width="280"
+              height="35"
+              rx="6"
+              fill={active ? "rgb(59 130 246 / 0.16)" : "rgb(255 255 255 / 0.04)"}
+              stroke={active ? "var(--color-accent)" : "rgb(255 255 255 / 0.12)"}
+            />
+            <circle
+              cx="40"
+              cy={33.5 + row * 43}
+              r="6"
+              fill={row === 0 ? "var(--color-accent)" : "none"}
+              stroke={row <= 1 ? "var(--color-accent)" : "rgb(255 255 255 / 0.25)"}
+              strokeWidth="1.5"
+            />
+            <rect
+              x="60"
+              y={30 + row * 43}
+              width={[130, 170, 110, 150][row]}
+              height="7"
+              rx="3.5"
+              fill={active ? "rgb(255 255 255 / 0.55)" : "rgb(255 255 255 / 0.18)"}
+            />
+          </g>
+        );
+      })}
     </svg>
   );
 }

@@ -1,6 +1,8 @@
 import type { Dictionary } from "./en";
+import guide from "./guide.es";
 
 const es: Dictionary = {
+  guide,
   meta: {
     title: "ROLTEK — Ingeniería de software por Fran Roldán",
     description:
@@ -33,6 +35,7 @@ const es: Dictionary = {
     stack: "Stack",
     category: "Categoría",
     sourceCode: "Código fuente",
+    openApp: "Abrir la guía",
     liveSite: "En vivo",
     copyEmail: "Copiar email",
     copied: "Copiado",
@@ -307,6 +310,7 @@ const es: Dictionary = {
         body: [
           "{domain} no usa cookies de analítica, de publicidad ni de terceros. Por eso no verás un aviso de cookies.",
           "Solo existe una cookie propia y técnica, NEXT_LOCALE, que se guarda cuando cambias el idioma manualmente para recordar tu elección. Dura un año, no contiene datos personales y no se usa para rastrearte. Al ser necesaria para una función que tú solicitas, no requiere consentimiento (art. 22.2 de la LSSI). Puedes borrarla cuando quieras desde la configuración de tu navegador.",
+          "La guía de iOS guarda tu progreso y tus ajustes de lectura en el almacenamiento local del navegador (localStorage) para que puedas seguir donde lo dejaste. Esa información se queda en tu dispositivo, nunca se envía a {domain} y puedes borrarla desde la configuración de tu navegador.",
         ],
       },
       {

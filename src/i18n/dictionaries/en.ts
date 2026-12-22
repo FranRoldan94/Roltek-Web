@@ -1,4 +1,7 @@
+import guide from "./guide.en";
+
 const en = {
+  guide,
   meta: {
     title: "ROLTEK — Software engineering by Fran Roldán",
     description:
@@ -31,6 +34,7 @@ const en = {
     stack: "Stack",
     category: "Category",
     sourceCode: "Source code",
+    openApp: "Open the guide",
     liveSite: "Live",
     copyEmail: "Copy email",
     copied: "Copied",
@@ -305,6 +309,7 @@ const en = {
         body: [
           "{domain} uses no analytics, advertising or third-party cookies. That's why you won't see a cookie banner.",
           "There is a single first-party technical cookie, NEXT_LOCALE, stored when you change the language manually so your choice is remembered. It lasts one year, contains no personal data and is not used for tracking. Because it is needed for a feature you ask for, it doesn't require consent (Art. 22.2 of the Spanish LSSI). You can delete it at any time from your browser settings.",
+          "The iOS guide stores your progress and reading settings in your browser's local storage (localStorage) so you can pick up where you left off. That information stays on your device, is never sent to {domain} and you can delete it from your browser settings.",
         ],
       },
       {

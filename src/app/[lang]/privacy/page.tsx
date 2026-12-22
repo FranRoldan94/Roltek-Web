@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { LegalDocument } from "@/components/legal/legal-document";
 
 /** Update when the policy text changes. */
-const LAST_UPDATED = "2026-10-27";
+const LAST_UPDATED = "2026-12-22";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

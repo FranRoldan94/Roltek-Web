@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -11,13 +11,15 @@ export const ogContentType = "image/png";
 
 const FONT_DIR = path.join(process.cwd(), "src/assets/fonts");
 
-// Fonts don't depend on the request, so they are read once per module.
-const fonts = Promise.all([
-  readFile(path.join(FONT_DIR, "Geist-Regular.ttf")),
-  readFile(path.join(FONT_DIR, "Geist-SemiBold.ttf")),
-  readFile(path.join(FONT_DIR, "GeistMono-Regular.ttf")),
-  readFile(path.join(FONT_DIR, "GeistMono-Medium.ttf")),
-]);
+// Fonts don't depend on the request, so they are read once per module. The read
+// is synchronous on purpose: with a pending promise, images requested right
+// after a cold start fail with "used IO that was not cached".
+const fonts = [
+  readFileSync(path.join(FONT_DIR, "Geist-Regular.ttf")),
+  readFileSync(path.join(FONT_DIR, "Geist-SemiBold.ttf")),
+  readFileSync(path.join(FONT_DIR, "GeistMono-Regular.ttf")),
+  readFileSync(path.join(FONT_DIR, "GeistMono-Medium.ttf")),
+];
 
 const color = {
   bg: "#09090b",
@@ -80,7 +82,7 @@ export async function renderOgImage({
   meta = [],
   art,
 }: OgImageInput) {
-  const [regular, semibold, mono, monoMedium] = await fonts;
+  const [regular, semibold, mono, monoMedium] = fonts;
   const host = new URL(siteConfig.url).host;
   const address = `${host}${localizePath(locale, pagePath)}`;
   const hasArt = art !== undefined;

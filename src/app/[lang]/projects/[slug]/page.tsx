@@ -108,6 +108,11 @@ export default async function ProjectPage({
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            {project.appPath && (
+              <ButtonLink href={localizePath(locale, project.appPath)} icon={<ArrowRight className="size-4" />}>
+                {dict.common.openApp}
+              </ButtonLink>
+            )}
             {project.liveUrl && (
               <ButtonLink href={project.liveUrl} external externalLabel={dict.a11y.externalLink} icon={<ArrowUpRight className="size-4" />}>
                 {dict.common.liveSite}

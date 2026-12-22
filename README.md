@@ -62,6 +62,12 @@ El tiempo de lectura, la tabla de contenidos (a partir de `##` y `###`), el site
 
 **Imágenes Open Graph:** se generan solas para cada página, proyecto y artículo (`opengraph-image.tsx` en cada ruta) con la plantilla de `src/lib/og.tsx` y las fuentes Geist de `src/assets/fonts/`. No hay que crear ninguna imagen a mano.
 
+## Guía de iOS
+
+Vive en `/apps/ios-guide` (`src/app/[lang]/apps/ios-guide/`), en español e inglés. Las lecciones están en `src/content/guides/ios/<idioma>/`: los dos idiomas comparten los `id` de secciones y conceptos, porque el progreso y las URL dependen de ellos. Los textos de la interfaz y de los simuladores están en `src/i18n/dictionaries/guide.*.ts`.
+
+El progreso y los ajustes de lectura se guardan en `localStorage`. El modo lectura se abre con `?read=<id>`. Si añades una sección, inclúyela también en `slugs.ts`: `proxy.ts` lo usa para responder 404 a las que no existen.
+
 ## SEO
 
 Metadatos, datos estructurados, sitemap, 404 reales, Search Console y roadmap: ver [`docs/SEO.md`](docs/SEO.md).
