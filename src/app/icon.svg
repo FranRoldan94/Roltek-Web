@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#09090b"/>
-  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
-  <path d="M20 46V18h13.5a8.5 8.5 0 0 1 0 17H20m13.5 0L44 46" fill="none" stroke="#fafafa" stroke-width="4.5" stroke-linecap="square"/>
-  <rect x="40" y="16" width="7" height="7" fill="#3b82f6"/>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#2997ff"/>
+    <stop offset="1" stop-color="#0066cc"/>
+  </linearGradient>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <!-- Edges sit on multiples of 4 so they stay sharp at 16 px. -->
+  <path fill="#fff" fill-rule="evenodd" d="M16 52V12h19a14 14 0 0 1 5.6 26.83L51 52H40.4l-8-12H24v12zM24 20v12h11a6 6 0 0 0 0-12z"/>
 </svg>
