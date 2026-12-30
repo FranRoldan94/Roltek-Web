@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { locales } from "@/i18n/config";
 import { siteConfig } from "@/config/site";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         </main>
         <Footer />
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );
