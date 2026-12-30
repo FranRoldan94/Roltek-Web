@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { RevealObserver } from "@/components/ui/reveal-observer";
+import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 
 // Apple devices use San Francisco (see --font-sans), so Geist is only fetched elsewhere.
